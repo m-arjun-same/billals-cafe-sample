@@ -4,218 +4,50 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Billal's Cafe — Menu</title>
-<meta name="description" content="Billal's Cafe menu — Belgian crêpes, Liège waffles, baguette sandwiches, pastries and espresso inside Chicago French Market, Space #14.">
+<meta name="description" content="Billal's Cafe menu book — Belgian crêpes, Liège waffles, baguette sandwiches, pastries and espresso inside Chicago French Market, Space #14.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Billal's Cafe — Menu">
-<meta property="og:description" content="Belgian crêpes, Liège waffles, baguettes and espresso. Chicago French Market, Space #14.">
+<meta property="og:description" content="Flip the menu book: Belgian crêpes, Liège waffles, baguettes and espresso. Chicago French Market, Space #14.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=1200&q=80&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--char:#1a191a;--char2:#242324;--red:#ce171e;--red2:#a51117;--cream:#f4ecdc;--paper:#f8f2e4;--ink:#26221d;--muted:#6f675c;--line:#d8cbb2}
+:root{--char:#1a191a;--red:#ce171e;--red2:#a51117}
 *{box-sizing:border-box;margin:0}html,body{height:100%}
 body{background:var(--char);color:#ecebea;font-family:Roboto,system-ui,sans-serif;overflow-x:hidden;
-background-image:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.025) 46px 47px)}
+background-image:radial-gradient(ellipse 90% 60% at 50% 42%,#33291f 0%,transparent 60%),repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.025) 46px 47px)}
 a{color:inherit;text-decoration:none}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px clamp(16px,4vw,44px)}
 .brand{font-family:Anton,sans-serif;font-style:italic;letter-spacing:.04em;font-size:20px}.brand b{color:var(--red)}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #4a4849;border-radius:999px;padding:9px 16px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:.3s}
+.pill{display:inline-flex;border:1px solid #4a4849;border-radius:999px;padding:9px 16px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;transition:.3s}
 .pill:hover{background:var(--red);border-color:var(--red);color:#fff}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;padding:2px clamp(16px,4vw,44px) 14px}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;padding:2px clamp(16px,4vw,44px) 12px}
 h1{font-family:Anton,sans-serif;font-style:italic;font-weight:400;text-transform:uppercase;line-height:.88;font-size:clamp(44px,7vw,92px)}
 h1 span{color:var(--red)}
-.sub{color:#b9b6b7;font-size:14px;max-width:34ch;line-height:1.5}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:0 clamp(16px,4vw,44px) 16px}
+.sub{color:#b9b6b7;font-size:14px;max-width:36ch;line-height:1.5}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;padding:0 clamp(16px,4vw,44px) 8px}
 .tab{cursor:pointer;background:transparent;color:#ecebea;border:1px solid #4a4849;border-radius:999px;padding:8px 15px;font:700 11px Roboto;letter-spacing:.14em;text-transform:uppercase;transition:.3s}
 .tab:hover{border-color:#ecebea}.tab.on{background:var(--red);border-color:var(--red);color:#fff}
-.stage{display:flex;flex-direction:column;align-items:center;padding:4px 12px 26px;perspective:2200px}
-/* ===== THE BOOK — actual rectangular book, spine centre, page edges ===== */
-.book{position:relative;width:min(1060px,96vw);aspect-ratio:10/6.9;filter:drop-shadow(0 34px 44px rgba(0,0,0,.55))}
-.book::before,.book::after{content:"";position:absolute;top:6px;bottom:6px;width:10px;z-index:0;
-background:repeating-linear-gradient(90deg,#e9dfc9 0 2px,#cbbd9c 2px 3px)}
-.book::before{left:-7px;border-radius:3px 0 0 3px}.book::after{right:-7px;border-radius:0 3px 3px 0}
-.spread{position:absolute;inset:0;display:flex;border-radius:6px 12px 12px 6px;overflow:hidden;background:var(--paper)}
-.page{flex:1 1 50%;position:relative;overflow:hidden;background:var(--paper);color:var(--ink);padding:clamp(18px,3.4vw,40px)}
-.page.left{border-radius:6px 0 0 6px;box-shadow:inset -28px 0 34px -22px rgba(60,45,20,.45)}
-.page.right{border-radius:0 12px 12px 0;box-shadow:inset 28px 0 34px -22px rgba(60,45,20,.45)}
-.spine{position:absolute;left:50%;top:0;bottom:0;width:3px;transform:translateX(-50%);z-index:5;
-background:linear-gradient(90deg,transparent,rgba(60,45,20,.5),transparent)}
-.leaf{position:absolute;top:0;bottom:0;width:50%;z-index:6;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.25,.65,.25,1);pointer-events:none}
-.leaf .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
-.leaf .back{transform:rotateY(180deg)}
-.leaf.next{right:0;transform-origin:left center}.leaf.next.go{transform:rotateY(-180deg)}
-.leaf.prev{left:0;transform-origin:right center}.leaf.prev.go{transform:rotateY(180deg)}
-/* page content */
-.kick{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
-.ptitle{font-family:Anton,sans-serif;font-style:italic;font-weight:400;text-transform:uppercase;line-height:.92;font-size:clamp(30px,4.2vw,52px);margin:8px 0 6px}
-.pimg{width:100%;height:34%;min-height:110px;object-fit:cover;border-radius:8px;display:block;margin-bottom:16px}
-.dish{padding:11px 0;border-bottom:1px dashed var(--line)}
-.dish:last-of-type{border-bottom:0}
-.drow{display:flex;align-items:baseline;gap:10px}
-.dname{font-weight:700;font-size:clamp(15px,1.6vw,18px)}
-.dots{flex:1;border-bottom:2px dotted #c3b28d;transform:translateY(-3px)}
-.price{font-family:Anton,sans-serif;color:var(--red2);font-size:17px;white-space:nowrap}
-.ddesc{color:var(--muted);font-size:13.5px;line-height:1.45;margin-top:3px;max-width:42ch}
-.pnum{position:absolute;bottom:14px;font-size:11px;font-weight:700;letter-spacing:.16em;color:#a3937a}
-.left .pnum{left:22px}.right .pnum{right:22px}
-.note{margin-top:14px;font-size:12px;color:var(--muted);line-height:1.5}
-/* cover / back */
-.cover{background:var(--char2);color:var(--cream);display:flex;flex-direction:column;padding:0}
-.cover .band{background:var(--red);color:#fff;padding:10px 22px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-.cover .mid{padding:clamp(20px,3.4vw,40px);flex:1}
-.cover h2{font-family:Anton,sans-serif;font-style:italic;font-weight:400;text-transform:uppercase;line-height:.88;font-size:clamp(46px,6.4vw,84px)}
-.cover h2 span{color:var(--red)}
-.cover img{width:100%;height:36%;object-fit:cover;display:block}
-.back{background:var(--red2);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.back h2{font-family:Anton,sans-serif;font-style:italic;font-weight:400;text-transform:uppercase;line-height:.9;font-size:clamp(40px,5.6vw,72px)}
-/* welcome / visit */
-.steps{display:grid;gap:12px;margin-top:16px}
-.step{display:flex;gap:14px;align-items:flex-start}.step b{font-family:Anton,sans-serif;color:var(--red);font-size:22px;line-height:1}
-.step p{font-size:14.5px;line-height:1.5}.step p b{font-family:Roboto;color:var(--ink);font-size:14.5px}
-.hours{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.5px}
-.hours td{padding:8px 0;border-bottom:1px dashed var(--line)}.hours td:last-child{text-align:right;font-weight:700}
-.btns{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-.btn{background:var(--char);color:#fff;border-radius:999px;padding:11px 18px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:.3s}
-.btn:hover{background:var(--red)}.btn.red{background:var(--red)}.btn.red:hover{background:var(--red2)}
-.controls{display:flex;align-items:center;gap:18px;margin-top:20px}
+.stage{display:flex;flex-direction:column;align-items:center;padding:0 10px 28px}
+.book3d{position:relative;width:min(1120px,98vw);height:min(74vh,760px);min-height:480px;touch-action:pan-y;cursor:grab}
+.book3d:active{cursor:grabbing}.book3d canvas{display:block}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:#b9b6b7;letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:700}
+.fallback{max-width:640px;padding:20px;line-height:1.6}.fallback h2{font-family:Anton,sans-serif;font-style:italic;margin:22px 0 8px;color:var(--red)}
+.fallback span{color:#b9b6b7}
+.controls{display:flex;align-items:center;gap:18px;margin-top:6px}
 .nav{cursor:pointer;width:52px;height:52px;border-radius:50%;border:1px solid #4a4849;background:transparent;color:#fff;font-size:20px;transition:.3s}
 .nav:hover:not(:disabled){background:var(--red);border-color:var(--red)}.nav:disabled{opacity:.3;cursor:default}
 .count{font-size:12px;font-weight:700;letter-spacing:.18em;color:#b9b6b7;text-transform:uppercase;min-width:118px;text-align:center}
-.hint{margin-top:10px;font-size:12px;color:#8d8a8b;letter-spacing:.08em}
-@media(max-width:760px){
- .book{width:min(430px,94vw);aspect-ratio:3/4.35}
- .page{flex-basis:100%;padding:22px 20px 40px}
- .page.left,.page.right{border-radius:4px 12px 12px 4px;box-shadow:inset 22px 0 28px -20px rgba(60,45,20,.5)}
- .spine{display:none}.leaf{width:100%}.leaf.next{transform-origin:left center}
- .book::before{display:none}
- .pimg{height:26%}.ptitle{font-size:38px}.cover h2{font-size:58px}
- h1{font-size:46px}.sub{display:none}
-}
-@media(prefers-reduced-motion:reduce){.leaf{transition:none}}
+.orderbar{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:16px}
+.btn{background:#2c2a2b;color:#fff;border:1px solid #4a4849;border-radius:999px;padding:11px 18px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:.3s}
+.btn:hover{background:var(--red);border-color:var(--red)}.btn.red{background:var(--red);border-color:var(--red)}.btn.red:hover{background:var(--red2)}
+.hint{margin-top:12px;font-size:12px;color:#8d8a8b;letter-spacing:.08em;text-align:center}
+@media(max-width:760px){.book3d{height:64vh;min-height:500px}.sub{display:none}h1{font-size:46px}.tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:10px}.tab{flex:0 0 auto}}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="brand">BILLAL'S <b>CAFE</b></div>
-  <a class="pill" href="https://wa.me/13233776150" target="_blank" rel="noopener">WhatsApp order</a>
-</header>
-<div class="head">
-  <h1>The <span>Menu</span></h1>
-  <p class="sub">Belgian crêpes, Liège waffles, baguettes, pastries &amp; espresso — inside Chicago French Market, Space #14. Flip the book.</p>
-</div>
-<nav class="tabs" id="tabs" aria-label="Menu sections"></nav>
-<main class="stage">
-  <div class="book" id="book" aria-live="polite"></div>
-  <div class="controls">
-    <button class="nav" id="prev" aria-label="Previous page">‹</button>
-    <div class="count" id="count"></div>
-    <button class="nav" id="next" aria-label="Next page">›</button>
-  </div>
-  <p class="hint">Tap a section, use arrows, or swipe to turn the page</p>
-</main>
-
-<script>
-/* ================= EDIT HERE — menu text, dishes, prices, images ================= */
-const BOOK = {
-  cover:{band:"Belgian Cafe · Chicago French Market",title:"Billal's<br><span>Cafe</span>",sub:"Menu Book — crêpes, Liège waffles, baguette sandwiches, pastries & espresso.",
-    img:"https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=900&q=80&auto=format&fit=crop"},
-  welcome:{kick:"Welcome",title:"Bonjour,<br>Chicago.",text:"A Belgian cafe inside the French Market — made to order at Space #14, for carryout, curbside pickup and catering.",
-    steps:[["Pick your page","Crêpes, waffles, baguettes or drinks — everything is arranged by section in this book."],
-           ["Order your way","WhatsApp us, or order ahead on Toast and DoorDash."],
-           ["Collect at Space #14","131 N Clinton St, Chicago, IL 60661 — inside Chicago French Market."]]},
-  sections:[
-    {tab:"Crêpes",kick:"Section 01",title:"Crêpes",img:"https://images.unsplash.com/photo-1519676867240-f03562e64548?w=900&q=80&auto=format&fit=crop",
-     dishes:[["Nutella Crêpe","Folded crêpe with Nutella.",""],
-             ["Apricot Crêpe","Folded crêpe with apricot.",""],
-             ["Apple Caramel Crêpe","Apple and caramel, folded warm.",""],
-             ["Strawberry-Banana Crème Brûlée Crêpe","Strawberry, banana and crème brûlée in one crêpe.",""]]},
-    {tab:"Waffles",kick:"Section 02",title:"Liège Waffles<br>& Pastries",img:"https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=900&h=520&q=80&auto=format&fit=crop&crop=bottom",
-     dishes:[["Plain Liège Waffle","The Belgian classic, plain and warm.","$8.00"],
-             ["Pastries","Fresh pastries at the counter — ask what came out of the oven today.",""]]},
-    {tab:"Baguettes",kick:"Section 03",title:"Baguettes<br>& Savoury",img:"https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=900&q=80&auto=format&fit=crop",
-     dishes:[["Croque Monsieur","The French grilled ham-and-cheese classic.","$8.50"],
-             ["Le Dagobert Baguette","Our signature baguette sandwich.",""],
-             ["Spicy Tuna Baguette","Baguette with spicy tuna.",""]]},
-    {tab:"Drinks",kick:"Section 04",title:"Coffee<br>& Drinks",img:"https://images.unsplash.com/photo-1541167760496-1628856ab772?w=900&q=80&auto=format&fit=crop",
-     dishes:[["Latte Brûlé","Our brûlée latte.",""],
-             ["Espresso","Straight, strong, Belgian cafe style.",""],
-             ["Moroccan Mint Tea","Fresh mint tea, poured hot.",""],
-             ["Fresh Orange Juice","Squeezed fresh.",""]]}
-  ],
-  visit:{kick:"Visit",title:"Find us.",address:"Space #14, 131 N Clinton St<br>Chicago, IL 60661<br>Inside Chicago French Market",
-    hours:[["Monday – Friday","7:30 AM – 7 PM"],["Saturday","9 AM – 4 PM"],["Sunday","Closed"]]},
-  back:{title:"Merci.",text:"See you at Space #14 — Chicago French Market."}
-};
-/* ================= book engine (own code) ================= */
-const pages=[];
-pages.push({type:"cover"});
-pages.push({type:"welcome"});
-BOOK.sections.forEach((s,i)=>pages.push({type:"section",s,tab:s.tab}));
-pages.push({type:"visit",tab:"Visit"});
-pages.push({type:"back"});
-const tabs=[{label:"Cover",page:0},...BOOK.sections.map((s,i)=>({label:s.tab,page:i+2})),{label:"Visit",page:6}];
-let cur=0,busy=false;
-const book=document.getElementById('book'),count=document.getElementById('count');
-const mobile=()=>matchMedia('(max-width:760px)').matches;
-const step=()=>mobile()?1:2;
-const maxCur=()=>mobile()?pages.length-1:pages.length-2;
-function pageHTML(p,i,side){
-  const num=`<span class="pnum">${i+1} / ${pages.length}</span>`;
-  if(p.type==="cover")return `<div class="page ${side} cover"><div class="band">${BOOK.cover.band}</div><div class="mid"><h2>${BOOK.cover.title}</h2><p class="note" style="color:#b9b6b7;font-size:14px">${BOOK.cover.sub}</p></div><img src="${BOOK.cover.img}" alt="Liège waffles">${num}</div>`;
-  if(p.type==="back")return `<div class="page ${side} back"><p class="kick" style="color:#fff">Billal's Cafe</p><h2>${BOOK.back.title}</h2><p style="margin-top:12px;line-height:1.6">${BOOK.back.text}</p>${num}</div>`;
-  if(p.type==="welcome"){const w=BOOK.welcome;return `<div class="page ${side}"><p class="kick">${w.kick}</p><h2 class="ptitle">${w.title}</h2><p style="line-height:1.6;font-size:15px">${w.text}</p><div class="steps">${w.steps.map((s,j)=>`<div class="step"><b>0${j+1}</b><p><b>${s[0]}</b><br>${s[1]}</p></div>`).join('')}</div>${num}</div>`}
-  if(p.type==="visit"){const v=BOOK.visit;return `<div class="page ${side}"><p class="kick">${v.kick}</p><h2 class="ptitle">${v.title}</h2><p style="line-height:1.6;font-size:15px">${v.address}</p><table class="hours">${v.hours.map(h=>`<tr><td>${h[0]}</td><td>${h[1]}</td></tr>`).join('')}</table><div class="btns"><a class="btn red" href="https://wa.me/13233776150" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="https://toast.app/r/billal-s-cafe-131-north-clinton-street-space-14" target="_blank" rel="noopener">Toast</a><a class="btn" href="https://www.doordash.com/store/billals-cafe-53106047/" target="_blank" rel="noopener">DoorDash</a><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Billal%27s+Cafe+131+N+Clinton+St+Chicago+IL+60661" target="_blank" rel="noopener">Directions</a></div><p class="note">elhayanibillal1510@gmail.com · +1 (323) 377-6150<br>Carryout · Curbside ordering · Catering</p>${num}</div>`}
-  const s=p.s;
-  return `<div class="page ${side}"><img class="pimg" src="${s.img}" alt="${s.tab}"><p class="kick">${s.kick}</p><h2 class="ptitle">${s.title}</h2>${s.dishes.map(d=>`<div class="dish"><div class="drow"><span class="dname">${d[0]}</span><span class="dots"></span>${d[2]?`<span class="price">${d[2]}</span>`:''}</div><p class="ddesc">${d[1]}</p></div>`).join('')}${s.dishes.length<3?`<div style="margin-top:26px;border:2px solid var(--red);color:var(--red2);border-radius:8px;padding:16px 18px;transform:rotate(-1.5deg)"><p style="font-family:Anton,sans-serif;font-style:italic;text-transform:uppercase;font-size:22px;line-height:1">Made to order</p><p style="font-size:13px;margin-top:6px">Warm from the iron at Space #14 — carryout, curbside &amp; catering.</p></div>`:''}<p class="note">Prices shown where published — ask at the counter for today's full menu.</p>${num}</div>`;
-}
-function render(){
-  if(mobile()){book.innerHTML=`<div class="spread">${pageHTML(pages[cur],cur,'right')}</div>`}
-  else{book.innerHTML=`<div class="spread">${pageHTML(pages[cur],cur,'left')}${pageHTML(pages[cur+1],cur+1,'right')}</div><div class="spine"></div>`}
-  count.textContent=mobile()?`Page ${cur+1} / ${pages.length}`:`Spread ${cur/2+1} / ${pages.length/2}`;
-  document.getElementById('prev').disabled=cur<=0;
-  document.getElementById('next').disabled=cur>=maxCur();
-  document.querySelectorAll('.tab').forEach((t,j)=>t.classList.toggle('on',
-    mobile()?tabs[j].page===cur:(tabs[j].page===cur||tabs[j].page===cur+1)));
-}
-function turn(dir){
-  const target=cur+dir*step();
-  if(busy||target<0||target>maxCur())return;
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches){cur=target;render();return}
-  busy=true;
-  const leaf=document.createElement('div');
-  if(mobile()){
-    leaf.className='leaf '+(dir>0?'next':'prev');
-    leaf.innerHTML=`<div class="face">${pageHTML(pages[cur],cur,'right')}</div><div class="face back">${pageHTML(pages[target],target,'right')}</div>`;
-    book.appendChild(leaf);
-  }else if(dir>0){
-    book.querySelector('.spread').innerHTML=pageHTML(pages[cur],cur,'left')+pageHTML(pages[target+1],target+1,'right');
-    leaf.className='leaf next';
-    leaf.innerHTML=`<div class="face">${pageHTML(pages[cur+1],cur+1,'right')}</div><div class="face back">${pageHTML(pages[target],target,'left')}</div>`;
-    book.appendChild(leaf);
-  }else{
-    book.querySelector('.spread').innerHTML=pageHTML(pages[target],target,'left')+pageHTML(pages[cur+1],cur+1,'right');
-    leaf.className='leaf prev';
-    leaf.innerHTML=`<div class="face">${pageHTML(pages[cur],cur,'left')}</div><div class="face back">${pageHTML(pages[target+1],target+1,'right')}</div>`;
-    book.appendChild(leaf);
-  }
-  requestAnimationFrame(()=>requestAnimationFrame(()=>leaf.classList.add('go')));
-  setTimeout(()=>{cur=target;busy=false;render()},980);
-}
-document.getElementById('next').onclick=()=>turn(1);
-document.getElementById('prev').onclick=()=>turn(-1);
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')turn(1);if(e.key==='ArrowLeft')turn(-1)});
-let tx=null;
-book.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-book.addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)turn(d<0?1:-1);tx=null},{passive:true});
-const tabsEl=document.getElementById('tabs');
-tabs.forEach(t=>{const b=document.createElement('button');b.className='tab';b.textContent=t.label;
-  b.onclick=()=>{if(busy)return;const target=mobile()?t.page:Math.floor(t.page/2)*2;
-    if(target===cur)return; if(Math.abs(target-cur)===step())turn(target>cur?1:-1); else{cur=target;render()}};
-  tabsEl.appendChild(b)});
-let wasMobile=mobile();
-addEventListener('resize',()=>{if(mobile()!==wasMobile){wasMobile=mobile();cur=mobile()?cur:Math.floor(cur/2)*2;render()}});
-render();
-</script>
+<div id="root"></div>
+<script src="menu.js"></script>
 </body>
 </html>
