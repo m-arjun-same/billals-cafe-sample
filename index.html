@@ -121,6 +121,35 @@ section{padding:clamp(90px,14vh,170px) var(--gutter)}
 @media(max-width:1100px){.fav-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:760px){.welcome-grid,.find-grid,.cat-grid{grid-template-columns:1fr}.fav-grid{grid-template-columns:1fr}
 .welcome-grid img,.cat-grid>img{height:44vh}.map{height:380px}}
+
+/* KLOVE landing section placement — fonts/colors unchanged */
+.heroGrid{display:grid;grid-template-columns:1.15fr .35fr;align-items:end;gap:30px}
+.giant{writing-mode:vertical-rl;font-family:Anton,sans-serif;font-style:italic;font-size:clamp(70px,11vw,170px);line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55);justify-self:end;letter-spacing:.02em}
+.svcStrip{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:14px 34px;padding:18px var(--gutter);border-top:1px solid rgba(255,255,255,.28);font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.svcStrip span:before{content:'●';color:var(--red);margin-right:12px;font-size:9px;vertical-align:2px}
+.hero{flex-direction:column;justify-content:flex-end}
+.secHead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.secNote{color:var(--muted);max-width:34ch;line-height:1.6}
+.bigBtn{padding:19px 34px;font-size:13px}
+.panel{border:1px solid #cfc9c2;border-radius:22px;padding:clamp(28px,4.5vw,64px);background:rgba(255,255,255,.45)}
+.statement{font-family:Anton,sans-serif;font-style:italic;text-transform:uppercase;font-size:clamp(40px,6.4vw,104px);line-height:.96;text-align:center;margin:64px auto;max-width:14ch}
+.story-split{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,80px);align-items:center;margin-bottom:20px}
+.story-split img{width:100%;height:min(54vh,520px);object-fit:cover;border-radius:14px}
+.stageBox{position:relative;border-radius:18px;overflow:hidden;margin-top:46px}
+.stageImg{width:100%;height:min(70vh,660px);object-fit:cover;transition:opacity .5s}
+.stageTxt{position:absolute;left:0;right:0;bottom:0;padding:70px 34px 30px;background:linear-gradient(180deg,transparent,rgba(12,10,10,.86));color:#fff}
+.stageTxt h3{font-family:Anton,sans-serif;font-style:italic;text-transform:uppercase;font-weight:400;font-size:clamp(30px,4.4vw,58px);line-height:.95}
+.stageTxt p{color:#ddd6d6;margin-top:8px}.stageNo{color:var(--red);font-weight:700;letter-spacing:.18em;font-size:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tabs button{cursor:pointer;border:1px solid #b9b2a8;background:none;border-radius:999px;padding:11px 19px;font:inherit;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.visitGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:50px 0 24px}
+.vbox{border:1px solid var(--line);border-radius:14px;padding:28px}
+.vbox h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:16px}
+.vbox p{color:#e8e4e4;line-height:1.7}
+.shapedGrid .cat-cards{grid-template-columns:1fr}
+@media(max-width:760px){.heroGrid{grid-template-columns:1fr}.giant{display:none}.visitGrid,.story-split{grid-template-columns:1fr}
+.stageImg{height:52vh}.svcStrip{gap:10px 20px;padding:14px 20px}}
 @media(max-width:900px){.row-preview{display:none}}
 @media(max-width:760px){
   .show-grid,.tl,.cards,.ft-grid{grid-template-columns:1fr}
@@ -135,6 +164,6 @@ section{padding:clamp(90px,14vh,170px) var(--gutter)}
 </head>
 <body>
 <div id="root"></div>
-<script src="home.js?v=12"></script>
+<script src="home.js?v=13"></script>
 </body>
 </html>

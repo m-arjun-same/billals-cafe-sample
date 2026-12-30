@@ -128,7 +128,7 @@ function App(){
       <section className="hero">
         <img className="hero-img" src={IMG.hero} alt="Billal's Cafe"/>
         <div className="hero-shade"/>
-        <div className="hero-in">
+        <div className="hero-in heroGrid"><div className="heroLeft">
           <p className="kick hero-fade">Belgian Cafe · Chicago French Market · Space #14</p>
           <h1>{['A','Little','Taste','of','Belgium','in','Chicago.'].map((w,i)=>
             <span className="hero-line" key={i}><span className={i===4?'red':''}>{w}</span></span>)}</h1>
@@ -136,13 +136,15 @@ function App(){
           <div className="btns hero-fade">
             <a className="btn red" href="menu.html?v=12">Explore Menu</a>
             <a className="btn ghost" href="#visit">Find Us</a>
-          </div>
+          </div></div>
+          <div className="giant" aria-hidden="true">BELGIUM</div>
         </div>
+        <div className="svcStrip"><span>Crêpes</span><span>Liège Waffles</span><span>Baguettes</span><span>Espresso</span><span>Catering</span></div>
       </section>
       {/* 02 Welcome */}
-      <section className="manifesto" id="welcome">
+      <section className="manifesto wrap-sec" id="welcome">
         <p className="kick" data-reveal>02 · Welcome to Billal's Cafe</p>
-        <div className="welcome-grid">
+        <div className="welcome-grid split">
           <div>
             <h2 data-reveal>Welcome to <em>Billal's Cafe</em> — Belgian craft, <em>crêpes folded warm</em>, waffles from the iron, and <em>espresso</em> poured all day.</h2>
             <p className="lead" data-reveal style={{marginTop:24}}>A Belgian-inspired cafe concept at Space #14: order at the counter, watch it made to order, and enjoy it in the middle of the French Market — or take it with you, carryout and curbside.</p>
@@ -150,13 +152,18 @@ function App(){
           </div>
           <img data-clip src={IMG.crepe} alt="Crêpes at Billal's Cafe"/>
         </div>
+      <div className="stats dark-stats">
+        {[['14','Space # · French Market'],['13','Dishes & drinks on the menu'],['6','Days open every week'],['2026','Opened in Chicago']].map(s=>
+          <div className="stat" key={s[1]} data-reveal><b data-count={s[0]}>0</b><span>{s[1]}</span></div>)}
+      </div>
       </section>
     </div>
 
     {/* 03 The Belgian Difference */}
     <section className="rows-sec" id="difference">
-      <p className="kick" data-reveal>03 · The Belgian Difference</p>
-      <h2 data-reveal>What makes it<br/><span className="red">Belgian.</span></h2>
+      <div className="secHead"><div><p className="kick" data-reveal>03 · The Belgian Difference</p>
+      <h2 data-reveal>What makes it<br/><span className="red">Belgian.</span></h2></div>
+      <p className="secNote" data-reveal>Five things, done the Belgian way — tap any row to open the menu book.</p></div>
       <div className="rows">
         {DIFFERENCE.map((r,i)=><a className="row" key={r[0]} href="menu.html?v=12" data-reveal
           onMouseEnter={()=>setHover(i)}>
@@ -166,10 +173,12 @@ function App(){
           <img src={r[3]} alt={r[1]}/><span className="rarrow">→</span></a>)}
       </div>
       <img className="row-preview" src={DIFFERENCE[hover][3]} alt=""/>
+      <div className="btns" data-reveal><a className="btn red bigBtn" href="menu.html?v=12">Explore Menu</a>
+      <a className="btn ghost bigBtn" href="#signature">Signature Favourites</a></div>
     </section>
 
     {/* 04 Signature Favourites */}
-    <section className="showcase" id="signature">
+    <section className="showcase" id="signature"><div className="panel">
       <p className="kick" data-reveal>04 · Signature Favourites</p>
       <h2 data-reveal>Start with<br/>these.</h2>
       <div className="fav-grid">
@@ -179,22 +188,20 @@ function App(){
           <p>{f[2]}</p></div></article>)}
       </div>
       <a className="btn dark" href="menu.html?v=12" data-reveal>Explore Full Menu</a>
-    </section>
+    </div></section>
 
     {/* 05 Our Story */}
     <section className="journey" id="story">
       <p className="kick" data-reveal>05 · Our Story</p>
       <h2 data-reveal>Meet Billal.<br/><span className="red">From Belgium to Chicago.</span></h2>
-      <p className="lead" data-reveal style={{marginTop:26}}>Billal is a Belgian entrepreneur who brought his cafe to Chicago French Market in 2026 — soft opening in October, official opening in November. The idea is simple: real Belgian crêpes, Liège waffles and European baguettes, made fresh to order, every day. A little taste of Belgium, in Chicago.</p>
+      <p className="statement" data-reveal>For every <span className="red">waffle</span> you imagine</p>
+      <div className="split story-split"><img data-clip src={IMG.waffle} alt="Liège waffles at Billal's Cafe"/>
+      <p className="lead" data-reveal>Billal is a Belgian entrepreneur who brought his cafe to Chicago French Market in 2026 — soft opening in October, official opening in November. The idea is simple: real Belgian crêpes, Liège waffles and European baguettes, made fresh to order, every day. A little taste of Belgium, in Chicago.</p></div>
       <div className="tl">
         {[['OCT 2026','Soft opening','First crêpes and waffles served at Space #14, Chicago French Market.'],
           ['NOV 2026','Official opening','Billal\'s Cafe opens its doors — crêpes, Liège waffles, baguettes, pastries, espresso.'],
           ['TODAY','Made to order','Carryout, curbside ordering and catering, Monday to Saturday.']].map(t=>
           <div className="tl-item" key={t[0]} data-reveal><b>{t[0]}</b><h3>{t[1]}</h3><p>{t[2]}</p></div>)}
-      </div>
-      <div className="stats dark-stats">
-        {[['14','Space # · French Market'],['13','Dishes & drinks on the menu'],['6','Days open every week'],['2026','Opened in Chicago']].map(s=>
-          <div className="stat" key={s[1]} data-reveal><b data-count={s[0]}>0</b><span>{s[1]}</span></div>)}
       </div>
     </section>
 
@@ -203,15 +210,13 @@ function App(){
       <p className="kick" data-reveal>06 · The Café Experience</p>
       <h2 data-reveal>Inside the<br/>French Market.</h2>
       <p className="lead dark-lead" data-reveal style={{marginTop:22}}>Coffee in hand, waffle warm from the iron, the market moving around you — casual, friendly, and made to order at Space #14.</p>
-      <div className="gal-view" data-clip>
-        <div className="gal-track" style={{transform:`translateX(-${gal*100}%)`}}>
-          {GALLERY.map(g=><figure key={g[1]}><img src={g[0]} alt={g[1]}/><figcaption>{g[1]}</figcaption></figure>)}
-        </div>
+      <div className="stageBox" data-clip>
+        <img className="stageImg" src={GALLERY[gal][0]} alt={GALLERY[gal][1]}/>
+        <div className="stageTxt"><span className="stageNo">0{gal+1} / 0{GALLERY.length}</span>
+          <h3>{GALLERY[gal][1]}</h3><p>Space #14 · Chicago French Market</p></div>
       </div>
-      <div className="gal-ctl">
-        <button aria-label="Previous photo" onClick={()=>setGal((gal+GALLERY.length-1)%GALLERY.length)}>‹</button>
-        <span>{gal+1} / {GALLERY.length}</span>
-        <button aria-label="Next photo" onClick={()=>setGal((gal+1)%GALLERY.length)}>›</button>
+      <div className="tabs">
+        {GALLERY.map((g,i)=><button key={g[1]} className={i===gal?'on':''} onClick={()=>setGal(i)}>{g[1]}</button>)}
       </div>
     </section>
 
@@ -219,26 +224,22 @@ function App(){
     <section className="findus" id="visit">
       <p className="kick" data-reveal>07 · Find Us at Chicago French Market</p>
       <h2 data-reveal>Space #14.<br/><span className="red">See you there.</span></h2>
-      <div className="find-grid">
-        <div data-reveal>
-          <p className="lead">Billal's Cafe, Space #14<br/>131 N Clinton St, Chicago, IL 60661<br/>Inside Chicago French Market</p>
-          <p className="lead" style={{marginTop:22}}>Mon–Fri · 7:30 AM–7 PM<br/>Saturday · 9 AM–4 PM<br/>Sunday · Closed</p>
-          <p className="lead" style={{marginTop:22}}><a href={WA} target="_blank" rel="noopener">+1 (323) 377-6150</a></p>
-          <div className="btns">
-            <a className="btn red" href={MAPS} target="_blank" rel="noopener">Get Directions</a>
-            <a className="btn ghost" href={WA} target="_blank" rel="noopener">WhatsApp</a>
-          </div>
-        </div>
-        <iframe className="map" data-clip title="Billal's Cafe on Google Maps" loading="lazy"
-          src="https://www.google.com/maps?q=Billal%27s+Cafe+131+N+Clinton+St+Chicago+IL+60661&output=embed"/>
+      <div className="visitGrid">
+        <div className="vbox" data-reveal><h4>Address</h4><p>Billal's Cafe, Space #14<br/>131 N Clinton St, Chicago, IL 60661<br/>Inside Chicago French Market</p></div>
+        <div className="vbox" data-reveal><h4>Opening Hours</h4><p>Mon–Fri · 7:30 AM–7 PM<br/>Saturday · 9 AM–4 PM<br/>Sunday · Closed</p></div>
+        <div className="vbox" data-reveal><h4>Contact</h4><p><a href={WA} target="_blank" rel="noopener">+1 (323) 377-6150</a><br/>
+          <a href="mailto:elhayanibillal1510@gmail.com">elhayanibillal1510@gmail.com</a></p>
+          <div className="btns"><a className="btn red" href={MAPS} target="_blank" rel="noopener">Get Directions</a></div></div>
       </div>
+      <iframe className="map" data-clip title="Billal's Cafe on Google Maps" loading="lazy"
+        src="https://www.google.com/maps?q=Billal%27s+Cafe+131+N+Clinton+St+Chicago+IL+60661&output=embed"/>
     </section>
 
     {/* 08 Catering & Special Enquiries */}
-    <section className="host" id="catering">
+    <section className="host shaped" id="catering">
       <p className="kick" data-reveal>08 · Catering &amp; Special Enquiries</p>
       <h2 data-reveal>Your event.<br/><span className="red">Our waffles.</span></h2>
-      <div className="cat-grid">
+      <div className="cat-grid shapedGrid">
         <img data-clip src={IMG.pastry} alt="Catering at Billal's Cafe"/>
         <div>
           <p className="lead" data-reveal>Crêpes, Liège waffles, baguettes and pastries for office mornings, birthdays and special enquiries — tell us the occasion and we prepare it fresh.</p>
