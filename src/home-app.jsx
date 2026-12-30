@@ -109,7 +109,7 @@ function App(){
         gsap.to(obj,{v:end,duration:1.6,ease:'expo.out',onUpdate:()=>el.textContent=Math.round(obj.v)})})});
     return()=>{gsap.ticker.remove(tick);lenis.destroy();ScrollTrigger.getAll().forEach(t=>t.kill())};
   },[]);
-  const nav=[['Menu','menu.html'],['Welcome','#welcome'],['Signature','#signature'],['Our Story','#story'],
+  const nav=[['Menu','menu.html?v=12'],['Welcome','#welcome'],['Signature','#signature'],['Our Story','#story'],
     ['Gallery','#gallery'],['Find Us','#visit'],['Catering','#catering'],['Contact','#contact']];
   return(<div>
     <header className="top">
@@ -134,7 +134,7 @@ function App(){
             <span className="hero-line" key={i}><span className={i===4?'red':''}>{w}</span></span>)}</h1>
           <p className="lead hero-fade">Crêpes, Liège waffles, baguette sandwiches, pastries and espresso — a Belgian-inspired cafe inside Chicago French Market.</p>
           <div className="btns hero-fade">
-            <a className="btn red" href="menu.html">Explore Menu</a>
+            <a className="btn red" href="menu.html?v=12">Explore Menu</a>
             <a className="btn ghost" href="#visit">Find Us</a>
           </div>
         </div>
@@ -146,7 +146,7 @@ function App(){
           <div>
             <h2 data-reveal>Welcome to <em>Billal's Cafe</em> — Belgian craft, <em>crêpes folded warm</em>, waffles from the iron, and <em>espresso</em> poured all day.</h2>
             <p className="lead" data-reveal style={{marginTop:24}}>A Belgian-inspired cafe concept at Space #14: order at the counter, watch it made to order, and enjoy it in the middle of the French Market — or take it with you, carryout and curbside.</p>
-            <a className="btn red" href="menu.html" data-reveal style={{marginTop:30}}>Explore Menu</a>
+            <a className="btn red" href="menu.html?v=12" data-reveal style={{marginTop:30}}>Explore Menu</a>
           </div>
           <img data-clip src={IMG.crepe} alt="Crêpes at Billal's Cafe"/>
         </div>
@@ -158,7 +158,7 @@ function App(){
       <p className="kick" data-reveal>03 · The Belgian Difference</p>
       <h2 data-reveal>What makes it<br/><span className="red">Belgian.</span></h2>
       <div className="rows">
-        {DIFFERENCE.map((r,i)=><a className="row" key={r[0]} href="menu.html" data-reveal
+        {DIFFERENCE.map((r,i)=><a className="row" key={r[0]} href="menu.html?v=12" data-reveal
           onMouseEnter={()=>setHover(i)}>
           <span className="rnum">{r[0]}</span>
           <span className="rname">{r[1]}</span>
@@ -178,7 +178,7 @@ function App(){
           <div className="fav-in"><div className="fav-top"><h3>{f[0]}</h3>{f[1]&&<b>{f[1]}</b>}</div>
           <p>{f[2]}</p></div></article>)}
       </div>
-      <a className="btn dark" href="menu.html" data-reveal>Explore Full Menu</a>
+      <a className="btn dark" href="menu.html?v=12" data-reveal>Explore Full Menu</a>
     </section>
 
     {/* 05 Our Story */}
@@ -266,7 +266,7 @@ function App(){
       <p className="lead" data-reveal>Space #14, 131 N Clinton St, Chicago, IL 60661<br/>
         Mon–Fri 7:30 AM–7 PM · Sat 9 AM–4 PM · Sun closed</p>
       <div className="btns center" data-reveal>
-        <a className="btn red" href="menu.html">Explore Menu</a>
+        <a className="btn red" href="menu.html?v=12">Explore Menu</a>
         <a className="btn ghost" href={MAPS} target="_blank" rel="noopener">Get Directions</a>
         <a className="btn ghost" href="https://toast.app/r/billal-s-cafe-131-north-clinton-street-space-14" target="_blank" rel="noopener">Toast</a>
         <a className="btn ghost" href="https://www.doordash.com/store/billals-cafe-53106047/" target="_blank" rel="noopener">DoorDash</a>
@@ -279,7 +279,7 @@ function App(){
         <div><div className="brand big">BILLAL'S <b>CAFE</b></div>
           <p>Belgian cafe inside Chicago French Market. Crêpes, Liège waffles, baguette sandwiches, pastries &amp; espresso.</p></div>
         <div><h4>Quick Links</h4>
-          <a href="menu.html">Menu</a><a href="#gallery">Gallery</a><a href="#story">About</a><a href="#contact">Contact</a></div>
+          <a href="menu.html?v=12">Menu</a><a href="#gallery">Gallery</a><a href="#story">About</a><a href="#contact">Contact</a></div>
         <div><h4>Contact</h4>
           <a href={WA} target="_blank" rel="noopener">+1 (323) 377-6150</a>
           <a href="mailto:elhayanibillal1510@gmail.com">elhayanibillal1510@gmail.com</a>
