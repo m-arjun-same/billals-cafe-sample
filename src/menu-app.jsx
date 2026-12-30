@@ -34,7 +34,7 @@ const BOOK = {
 const PAGES=[{type:'cover'},{type:'welcome'},...BOOK.sections.map(s=>({type:'section',s})),{type:'visit'},{type:'back'}];
 const TABS=[{label:'Cover',page:0},...BOOK.sections.map((s,i)=>({label:s.tab,page:i+2})),{label:'Visit',page:6}];
 /* ================= page textures painted on canvas ================= */
-const PW=1024,PH=1420,C={paper:'#f8f2e4',ink:'#26221d',muted:'#6f675c',red:'#ce171e',red2:'#a51117',char:'#242324',cream:'#f4ecdc',line:'#d8cbb2'};
+const PW=1024,PH=2120,C={paper:'#f8f2e4',ink:'#26221d',muted:'#6f675c',red:'#ce171e',red2:'#a51117',char:'#242324',cream:'#f4ecdc',line:'#d8cbb2'};
 function wrap(ctx,text,x,y,maxW,lh){const words=text.split(' ');let line='',yy=y;
   for(const w of words){const t=line?line+' '+w:w;if(ctx.measureText(t).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh}else line=t}
   if(line)ctx.fillText(line,x,yy);return yy+lh}
@@ -50,53 +50,53 @@ function pnum(ctx,i,side){ctx.font='700 26px Roboto';ctx.fillStyle='#a3937a';ctx
   ctx.fillText(`${i+1} / ${PAGES.length}`,side==='left'?64:PW-64,PH-48);ctx.textAlign='left'}
 function paintPage(i,side,images){
   const cv=document.createElement('canvas');cv.width=PW;cv.height=PH;const ctx=cv.getContext('2d');const p=PAGES[i];
-  if(p.type==='cover'){ctx.fillStyle=C.char;ctx.fillRect(0,0,PW,PH);ctx.fillStyle=C.red;ctx.fillRect(0,0,PW,86);
-    ctx.font='700 27px Roboto';ctx.fillStyle='#fff';ctx.fillText(BOOK.cover.band,56,56);
-    display(ctx,BOOK.cover.title[0],56,330,158,C.cream);display(ctx,BOOK.cover.title[1],56,478,158,C.red);
-    ctx.font='36px Roboto';ctx.fillStyle='#b9b6b7';wrap(ctx,BOOK.cover.sub,60,570,860,52);
-    imgCover(ctx,images.cover,0,PH-520,PW,520);pnum(ctx,i,side);return cv}
+  if(p.type==='cover'){ctx.fillStyle=C.char;ctx.fillRect(0,0,PW,PH);ctx.fillStyle=C.red;ctx.fillRect(0,0,PW,110);
+    ctx.font='700 27px Roboto';ctx.fillStyle='#fff';ctx.fillText(BOOK.cover.band,56,72);
+    display(ctx,BOOK.cover.title[0],56,450,175,C.cream);display(ctx,BOOK.cover.title[1],56,625,175,C.red);
+    ctx.font='40px Roboto';ctx.fillStyle='#b9b6b7';wrap(ctx,BOOK.cover.sub,60,760,860,58);
+    ctx.fillStyle='#1d1a18';ctx.fillRect(0,PH-960,PW,960);ctx.strokeStyle='rgba(206,23,30,.55)';ctx.lineWidth=5;ctx.beginPath();ctx.arc(PW/2,PH-480,430,0,7);ctx.stroke();pnum(ctx,i,side);return cv}
   if(p.type==='back'){ctx.fillStyle=C.red2;ctx.fillRect(0,0,PW,PH);
-    ctx.font='700 28px Roboto';ctx.fillStyle='#fff';ctx.fillText("BILLAL'S CAFE",64,300);
-    display(ctx,BOOK.back.title,60,470,170,'#fff');ctx.font='38px Roboto';wrap(ctx,BOOK.back.text,64,570,820,56);pnum(ctx,i,side);return cv}
+    ctx.font='700 28px Roboto';ctx.fillStyle='#fff';ctx.fillText("BILLAL'S CAFE",64,520);
+    display(ctx,BOOK.back.title,60,730,185,'#fff');ctx.font='42px Roboto';wrap(ctx,BOOK.back.text,64,860,820,62);pnum(ctx,i,side);return cv}
   base(ctx,side);
-  if(p.type==='welcome'){const w=BOOK.welcome;ctx.font='700 28px Roboto';ctx.fillStyle=C.red;ctx.fillText(w.kick,64,110);
-    w.title.forEach((t,j)=>display(ctx,t,60,225+j*118,112,C.ink));
-    ctx.font='38px Roboto';ctx.fillStyle=C.ink;let y=wrap(ctx,w.text,64,520,880,56)+50;
-    w.steps.forEach((s,j)=>{display(ctx,'0'+(j+1),60,y+8,54,C.red);ctx.font='700 38px Roboto';ctx.fillStyle=C.ink;ctx.fillText(s[0],170,y);
-      ctx.font='34px Roboto';ctx.fillStyle=C.muted;y=wrap(ctx,s[1],170,y+52,790,48)+56});pnum(ctx,i,side);return cv}
-  if(p.type==='visit'){const v=BOOK.visit;ctx.font='700 28px Roboto';ctx.fillStyle=C.red;ctx.fillText(v.kick,64,110);
-    display(ctx,v.title[0],60,235,118,C.ink);ctx.font='40px Roboto';ctx.fillStyle=C.ink;
-    v.address.forEach((a,j)=>ctx.fillText(a,64,350+j*58));
-    let y=620;v.hours.forEach(h=>{ctx.font='38px Roboto';ctx.fillStyle=C.ink;ctx.fillText(h[0],64,y);
-      ctx.font='700 38px Roboto';ctx.textAlign='right';ctx.fillText(h[1],PW-64,y);ctx.textAlign='left';
-      ctx.strokeStyle=C.line;ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(64,y+26);ctx.lineTo(PW-64,y+26);ctx.stroke();y+=104});
-    ctx.font='700 30px Roboto';ctx.fillStyle=C.red2;ctx.fillText('ORDER: WHATSAPP · TOAST · DOORDASH',64,y+40);
-    ctx.font='32px Roboto';ctx.fillStyle=C.muted;wrap(ctx,'elhayanibillal1510@gmail.com · +1 (323) 377-6150 · Carryout, curbside ordering & catering.',64,y+110,880,48);
+  if(p.type==='welcome'){const w=BOOK.welcome;ctx.font='700 28px Roboto';ctx.fillStyle=C.red;ctx.fillText(w.kick,64,150);
+    w.title.forEach((t,j)=>display(ctx,t,60,300+j*135,128,C.ink));
+    ctx.font='42px Roboto';ctx.fillStyle=C.ink;let y=wrap(ctx,w.text,64,700,880,62)+80;
+    w.steps.forEach((s,j)=>{display(ctx,'0'+(j+1),60,y+8,62,C.red);ctx.font='700 43px Roboto';ctx.fillStyle=C.ink;ctx.fillText(s[0],170,y);
+      ctx.font='38px Roboto';ctx.fillStyle=C.muted;y=wrap(ctx,s[1],170,y+62,790,54)+86});pnum(ctx,i,side);return cv}
+  if(p.type==='visit'){const v=BOOK.visit;ctx.font='700 28px Roboto';ctx.fillStyle=C.red;ctx.fillText(v.kick,64,150);
+    display(ctx,v.title[0],60,320,135,C.ink);ctx.font='45px Roboto';ctx.fillStyle=C.ink;
+    v.address.forEach((a,j)=>ctx.fillText(a,64,470+j*70));
+    let y=830;v.hours.forEach(h=>{ctx.font='43px Roboto';ctx.fillStyle=C.ink;ctx.fillText(h[0],64,y);
+      ctx.font='700 43px Roboto';ctx.textAlign='right';ctx.fillText(h[1],PW-64,y);ctx.textAlign='left';
+      ctx.strokeStyle=C.line;ctx.setLineDash([6,8]);ctx.beginPath();ctx.moveTo(64,y+26);ctx.lineTo(PW-64,y+34);ctx.stroke();y+=150});
+    ctx.font='700 34px Roboto';ctx.fillStyle=C.red2;ctx.fillText('ORDER: WHATSAPP · TOAST · DOORDASH',64,y+60);
+    ctx.font='37px Roboto';ctx.fillStyle=C.muted;wrap(ctx,'elhayanibillal1510@gmail.com · +1 (323) 377-6150 · Carryout, curbside ordering & catering.',64,y+150,880,56);
     pnum(ctx,i,side);return cv}
-  const s=p.s;imgCover(ctx,images[s.tab],56,40,PW-112,315);
-  ctx.font='700 27px Roboto';ctx.fillStyle=C.red;ctx.fillText(s.kick,64,425);
-  s.title.forEach((t,j)=>display(ctx,t,60,525+j*98,96,C.ink));
-  let y=525+s.title.length*98+42;
-  s.dishes.forEach(d=>{ctx.font='700 47px Roboto';ctx.fillStyle=C.ink;
+  const s=p.s;ctx.fillStyle='#2b2723';ctx.beginPath();ctx.roundRect(56,48,PW-112,540,36);ctx.fill();ctx.strokeStyle='rgba(206,23,30,.5)';ctx.lineWidth=5;ctx.beginPath();ctx.arc(PW/2,318,255,0,7);ctx.stroke();
+  ctx.font='700 27px Roboto';ctx.fillStyle=C.red;ctx.fillText(s.kick,64,670);
+  s.title.forEach((t,j)=>display(ctx,t,60,785+j*112,110,C.ink));
+  let y=785+s.title.length*112+58;
+  s.dishes.forEach(d=>{ctx.font='700 54px Roboto';ctx.fillStyle=C.ink;
     const nameW=Math.min(ctx.measureText(d[0]).width,760);
     if(ctx.measureText(d[0]).width>760){y=wrap(ctx,d[0],64,y,760,50)-6}else{ctx.fillText(d[0],64,y)}
-    if(d[2]){ctx.font='44px Anton';ctx.fillStyle=C.red2;ctx.textAlign='right';ctx.fillText(d[2],PW-64,y);ctx.textAlign='left'}
+    if(d[2]){ctx.font='52px Anton';ctx.fillStyle=C.red2;ctx.textAlign='right';ctx.fillText(d[2],PW-64,y);ctx.textAlign='left'}
     ctx.strokeStyle='#c3b28d';ctx.setLineDash([2,9]);ctx.lineWidth=3;ctx.beginPath();
     ctx.moveTo(74+nameW,y-12);ctx.lineTo(PW-(d[2]?190:80),y-12);ctx.stroke();ctx.setLineDash([]);
-    ctx.font='37px Roboto';ctx.fillStyle=C.muted;y=wrap(ctx,d[1],64,y+54,880,46)+20;
-    ctx.strokeStyle=C.line;ctx.setLineDash([6,8]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(64,y-16);ctx.lineTo(PW-64,y-16);ctx.stroke();ctx.setLineDash([]);y+=22});
+    ctx.font='42px Roboto';ctx.fillStyle=C.muted;y=wrap(ctx,d[1],64,y+64,880,54)+36;
+    ctx.strokeStyle=C.line;ctx.setLineDash([6,8]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(64,y-16);ctx.lineTo(PW-64,y-16);ctx.stroke();ctx.setLineDash([]);y+=40});
   if(s.dishes.length<3){ctx.save();ctx.translate(64,y+10);ctx.rotate(-0.026);ctx.strokeStyle=C.red;ctx.lineWidth=4;
-    ctx.strokeRect(0,0,760,150);display(ctx,'MADE TO ORDER',34,72,52,C.red2);
-    ctx.font='30px Roboto';ctx.fillStyle=C.muted;ctx.fillText('Warm from the iron at Space #14.',34,120);ctx.restore();y+=210}
-  ctx.font='29px Roboto';ctx.fillStyle=C.muted;wrap(ctx,"Prices shown where published — ask at the counter for today's full menu.",64,Math.max(y+20,PH-150),880,40);
+    ctx.strokeRect(0,0,800,190);display(ctx,'MADE TO ORDER',38,88,60,C.red2);
+    ctx.font='35px Roboto';ctx.fillStyle=C.muted;ctx.fillText('Warm from the iron at Space #14.',38,150);ctx.restore();y+=280}
+  ctx.font='33px Roboto';ctx.fillStyle=C.muted;wrap(ctx,"Prices shown where published — ask at the counter for today's full menu.",64,Math.max(y+30,PH-170),880,46);
   pnum(ctx,i,side);return cv}
 function loadImg(src){return new Promise(res=>{const im=new Image();im.crossOrigin='anonymous';
   im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src})}
 /* ================= Three.js actual book ================= */
-const PAGE_W=2.2,PAGE_H=3.05;
+const PAGE_W=2.2,PAGE_H=4.55;
 class BookEngine{
-  constructor(mount,textures,mobile){
-    this.mobile=false;this.cur=0;this.busy=false;this.textures=textures;
+  constructor(mount,textures,mobile,plateTextures){
+    this.mobile=false;this.cur=0;this.busy=false;this.textures=textures;this.plateTextures=plateTextures||{};this.opened=false;
     this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,2));
     this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -108,7 +108,7 @@ class BookEngine{
     key.shadow.mapSize.set(2048,2048);this.scene.add(key);
     const warm=new THREE.PointLight(0xffb37a,12,20);warm.position.set(-4,2,4);this.scene.add(warm);
     const table=new THREE.Mesh(new THREE.PlaneGeometry(30,16),new THREE.ShadowMaterial({opacity:0.42}));
-    table.rotation.x=-Math.PI/2;table.position.y=-1.78;table.receiveShadow=true;this.scene.add(table);
+    table.rotation.x=-Math.PI/2;table.position.y=-2.5;table.receiveShadow=true;this.scene.add(table);
     this.book=new THREE.Group();this.book.rotation.x=-0.07;this.scene.add(this.book);
     const coverMat=new THREE.MeshStandardMaterial({color:0x2a2320,roughness:0.62,metalness:0.05});
     const edgeMat=new THREE.MeshStandardMaterial({color:0xe7dbc0,roughness:0.95});
@@ -138,17 +138,63 @@ class BookEngine{
     this.sheet=new THREE.Group();this.sheet.add(this.sheetFront,this.sheetBack);
     this.sheet.visible=false;this.book.add(this.sheet);
 
+
+    /* proper 3D plates ON the pages, where the flat images were (KLOVE style) */
+    const mkPlate=()=>{const g=new THREE.Group();
+      const pts=[];[[0.02,0],[0.42,0.01],[0.58,0.05],[0.74,0.13],[0.86,0.2],[0.92,0.22],[0.94,0.17],[0.8,0.08],[0.55,0.02],[0.02,-0.02]]
+        .forEach(p=>pts.push(new THREE.Vector2(p[0],p[1])));
+      const dish=new THREE.Mesh(new THREE.LatheGeometry(pts,56),
+        new THREE.MeshStandardMaterial({color:0xf7f1e3,roughness:0.28,metalness:0.05,side:THREE.DoubleSide}));
+      dish.rotation.x=Math.PI/2;dish.castShadow=true;g.add(dish);
+      const rim=new THREE.Mesh(new THREE.TorusGeometry(0.9,0.028,12,64),
+        new THREE.MeshStandardMaterial({color:0xce171e,roughness:0.35}));
+      rim.position.z=0.16;g.add(rim);
+      const food=new THREE.Mesh(new THREE.CircleGeometry(0.72,48),
+        new THREE.MeshStandardMaterial({roughness:0.55}));
+      food.position.z=0.1;g.add(food);g.userData.food=food;g.visible=false;this.book.add(g);return g};
+    this.plates=[mkPlate(),mkPlate()];
+    /* closed book for the intro */
+    this.closed=new THREE.Group();this.scene.add(this.closed);
+    const cBlock=new THREE.Mesh(new THREE.BoxGeometry(PAGE_W-0.02,PAGE_H-0.03,0.16),edgeMat);
+    cBlock.position.set(PAGE_W/2,0,-0.1);cBlock.castShadow=true;this.closed.add(cBlock);
+    const welcome=new THREE.Mesh(new THREE.PlaneGeometry(PAGE_W,PAGE_H),
+      new THREE.MeshStandardMaterial({map:this.tex(1,'right'),roughness:0.92}));
+    welcome.position.set(PAGE_W/2,0,-0.012);this.closed.add(welcome);
+    this.coverPivot=new THREE.Group();this.closed.add(this.coverPivot);
+    const cBoard=new THREE.Mesh(new THREE.BoxGeometry(PAGE_W+0.08,PAGE_H+0.08,0.06),coverMat);
+    cBoard.position.set(PAGE_W/2,0,0.03);cBoard.castShadow=true;this.coverPivot.add(cBoard);
+    const cFront=new THREE.Mesh(new THREE.PlaneGeometry(PAGE_W,PAGE_H),
+      new THREE.MeshStandardMaterial({map:this.tex(0,'left'),roughness:0.6}));
+    cFront.position.set(PAGE_W/2,0,0.065);this.coverPivot.add(cFront);
+    const cBackTex=this.tex(0,'left').clone();cBackTex.wrapS=THREE.RepeatWrapping;cBackTex.repeat.x=-1;cBackTex.needsUpdate=true;
+    const cBack=new THREE.Mesh(new THREE.PlaneGeometry(PAGE_W,PAGE_H),
+      new THREE.MeshStandardMaterial({map:cBackTex,roughness:0.6}));
+    cBack.rotation.y=Math.PI;cBack.position.set(PAGE_W/2,0,-0.005);this.coverPivot.add(cBack);
+    const cSpine=new THREE.Mesh(new THREE.CylinderGeometry(0.09,0.09,PAGE_H+0.08,24),
+      new THREE.MeshStandardMaterial({color:0x7d1015,roughness:0.55}));
+    cSpine.position.set(0,0,-0.02);this.closed.add(cSpine);
+    const coverPlate=mkPlate();this.book.remove(coverPlate);coverPlate.visible=true;
+    coverPlate.position.set(PAGE_W/2,-1.32,0.1);coverPlate.scale.setScalar(0.95);
+    coverPlate.userData.food.material.map=this.plateTextures['cover']||null;
+    this.coverPivot.add(coverPlate);
+    this.book.visible=false;
+    this.closed.position.set(5.2,0.35,0);this.closed.rotation.set(0.12,-Math.PI*2-0.5,0.16);
     this.mouse={x:0,y:0};this.clock=new THREE.Clock();
     this.resize=mount=>{const w=mount.clientWidth,h=mount.clientHeight;
       this.renderer.setSize(w,h);this.camera.aspect=w/h;
-      const small=w<760,needW=small?4.78:5.7,needH=small?3.42:4.0;
+      const small=w<760,needW=small?4.62:4.9,needH=small?4.72:5.0;
             const fitH=(needH/2)/Math.tan(THREE.MathUtils.degToRad(this.camera.fov/2));
       const fitW=(needW/2)/(Math.tan(THREE.MathUtils.degToRad(this.camera.fov/2))*this.camera.aspect);
       this.camera.position.set(0,0.25,Math.max(fitH,fitW)+0.4);this.camera.lookAt(0,0,0);
       this.camera.updateProjectionMatrix()};
     this.setSpread(0);
+    gsap.to(this.closed.position,{x:-PAGE_W/2,y:0,duration:1.9,ease:'power3.out',delay:0.15});
+    gsap.to(this.closed.rotation,{x:-0.07,y:-0.32,z:0,duration:1.9,ease:'power3.out',delay:0.15});
     const loop=()=>{requestAnimationFrame(loop);const t=this.clock.getElapsedTime();
       this.book.position.y=Math.sin(t*0.9)*0.035;
+      if(!this.opened)this.closed.position.y+= (Math.sin(t*1.1)*0.05-this.closed.position.y)*0.04;
+      this.plates.forEach((p,j)=>{if(p.visible){p.userData.food.rotation.z=t*0.12*(j? -1:1);
+        p.position.z=0.09+Math.sin(t*1.6+j*2)*0.012}});
       this.book.rotation.y+=(this.mouse.x*0.14-this.book.rotation.y)*0.05;
       this.book.rotation.x+=(-0.07+this.mouse.y*0.05-this.book.rotation.x)*0.05;
             this.renderer.render(this.scene,this.camera)};
@@ -160,7 +206,27 @@ class BookEngine{
       this.rightPage.material.map=this.tex(cur,'right')}
     else{this.book.position.x=0;this.leftPage.visible=true;
       this.leftPage.material.map=this.tex(cur,'left');this.rightPage.material.map=this.tex(cur+1,'right')}
-    this.leftPage.material.needsUpdate=true;this.rightPage.material.needsUpdate=true}
+    this.leftPage.material.needsUpdate=true;this.rightPage.material.needsUpdate=true;this.setPlates(Math.floor(cur/2))}
+
+  setPlates(spread){const cfg=[
+      [{x:-PAGE_W/2,y:-1.32,s:0.95,f:'cover'},null],
+      [{x:-PAGE_W/2,y:1.52,s:0.62,f:'Crêpes'},{x:PAGE_W/2,y:1.52,s:0.62,f:'Waffles'}],
+      [{x:-PAGE_W/2,y:1.52,s:0.62,f:'Baguettes'},{x:PAGE_W/2,y:1.52,s:0.62,f:'Drinks'}],
+      [null,{x:PAGE_W/2,y:-1.15,s:0.92,f:'cover'}]][spread]||[null,null];
+    this.plates.forEach((p,j)=>{const c=cfg[j];
+      if(!c||!this.opened){p.visible=false;return}
+      p.visible=true;p.position.set(c.x,c.y,0.09);
+      p.userData.food.material.map=this.plateTextures[c.f]||null;
+      p.userData.food.material.needsUpdate=true;
+      gsap.fromTo(p.scale,{x:c.s*0.55,y:c.s*0.55,z:c.s*0.55},
+        {x:c.s,y:c.s,z:c.s,duration:0.65,ease:'back.out(1.7)'});
+      gsap.fromTo(p.rotation,{z:j?0.7:-0.7},{z:0,duration:0.65,ease:'power2.out'})})}
+  openBook(done){if(this.opened||this.busy)return;this.busy=true;
+    gsap.to(this.closed.position,{x:0,y:0,duration:1.5,ease:'power2.inOut'});
+    gsap.to(this.closed.rotation,{x:-0.07,y:0,duration:1.5,ease:'power2.inOut'});
+    gsap.to(this.coverPivot.rotation,{y:-Math.PI,duration:1.5,ease:'power2.inOut',onComplete:()=>{
+      this.closed.visible=false;this.book.visible=true;this.opened=true;this.busy=false;
+      this.setSpread(0);done&&done()}})}
   bend(progress,dir){
     const a=dir>0?progress*Math.PI:Math.PI*(1-progress);
     const bend=(dir>0?1:-1)*0.95*Math.sin(Math.PI*progress);
@@ -174,6 +240,7 @@ class BookEngine{
     pos.needsUpdate=true;this.sheetGeo.computeVertexNormals();
     this.sheet.position.z=0.03+0.05*Math.sin(Math.PI*progress)}
   prepareFlip(target,dir){
+    this.plates.forEach(p=>gsap.to(p.scale,{x:0.001,y:0.001,z:0.001,duration:0.3,ease:'power2.in'}));
     this.sheet.visible=true;
     const setBack=(i,side)=>{const t=this.tex(i,side).clone();t.wrapS=THREE.RepeatWrapping;t.repeat.x=-1;t.needsUpdate=true;
       this.sheetBack.material.map=t;this.sheetBack.material.needsUpdate=true};
@@ -198,14 +265,17 @@ class BookEngine{
       onComplete:()=>{this.busy=false;this.setSpread(target);done&&done()}})}
   dragFlip(target,dir){if(this.busy)return null;this.busy=true;this.prepareFlip(target,dir);
     return{p:0,set:v=>this.bend(v,dir),
-      finish:(commit,done)=>{const s={p:this._dp||0};
-        gsap.to(s,{p:commit?1:0,duration:0.55,ease:'power2.out',onUpdate:()=>this.bend(s.p,dir),
-          onComplete:()=>{this.busy=false;this.setSpread(commit?target:this.cur);done&&done(commit)}})}}}
+      finish:(commit,done)=>{const from=this._dp||0,to=commit?1:0,t0=performance.now();
+        const step=now=>{const k=Math.min(1,(now-t0)/550),e=1-Math.pow(1-k,2);
+          this.bend(from+(to-from)*e,dir);
+          if(k<1)requestAnimationFrame(step);
+          else{this.busy=false;this.setSpread(commit?target:this.cur);done&&done(commit)}};
+        requestAnimationFrame(step)}}}
 }
 /* ================= React UI ================= */
 function App(){
   const mountRef=useRef(null),engineRef=useRef(null),dragRef=useRef(null);
-  const [cur,setCur]=useState(0),[ready,setReady]=useState(false),[failed,setFailed]=useState(false);
+  const [cur,setCur]=useState(0),[ready,setReady]=useState(false),[failed,setFailed]=useState(false),[opened,setOpened]=useState(false);
   const [mobile]=useState(false); /* full book left+right on every screen, like KLOVE */
   const step=mobile?1:2,maxCur=mobile?PAGES.length-1:PAGES.length-2;
   useEffect(()=>{let dead=false;const failTimer=setTimeout(()=>{if(!ready)setFailed(true)},9000);
@@ -219,7 +289,16 @@ function App(){
       PAGES.forEach((_,i)=>{['left','right'].forEach(side=>{
         const t=new THREE.CanvasTexture(paintPage(i,side,images));
         t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;textures[i][side]=t})});
-      const engine=new BookEngine(mountRef.current,textures,mobile);
+      const plateTex=img=>{if(!img)return null;const c=document.createElement('canvas');c.width=c.height=512;
+        const x=c.getContext('2d');const sc=Math.max(512/img.width,512/img.height);
+        x.save();x.beginPath();x.arc(256,256,256,0,7);x.clip();
+        x.drawImage(img,(512-img.width*sc)/2,(512-img.height*sc)/2,img.width*sc,img.height*sc);x.restore();
+        const g=x.createRadialGradient(256,256,150,256,256,256);
+        g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(40,20,5,.38)');x.fillStyle=g;
+        x.beginPath();x.arc(256,256,256,0,7);x.fill();
+        const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
+      const plateTextures={};Object.keys(images).forEach(k=>plateTextures[k]=plateTex(images[k]));
+      const engine=new BookEngine(mountRef.current,textures,mobile,plateTextures);
       engineRef.current=engine;engine.resize(mountRef.current);setReady(true);clearTimeout(failTimer);
       const ro=new ResizeObserver(()=>engine.resize(mountRef.current));ro.observe(mountRef.current);
       engineRef.current._ro=ro;
@@ -231,13 +310,13 @@ function App(){
   const go=useCallback(dir=>{const e=engineRef.current;if(!e||e.busy)return;
     const target=cur+dir*step;if(target<0||target>maxCur)return;
     e.flipTo(target,dir,()=>setCur(target))},[cur,step,maxCur]);
-  const jump=page=>{const e=engineRef.current;if(!e||e.busy)return;
+  const jump=page=>{const e=engineRef.current;if(!e||e.busy)return;if(!e.opened){e.openBook(()=>setOpened(true));return}
     const target=mobile?page:Math.floor(page/2)*2;if(target===cur)return;
     if(Math.abs(target-cur)===step)e.flipTo(target,target>cur?1:-1,()=>setCur(target));
     else{e.setSpread(target);setCur(target)}};
   useEffect(()=>{const fn=e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)};
     addEventListener('keydown',fn);return()=>removeEventListener('keydown',fn)},[go]);
-  const onPointerDown=e=>{dragRef.current={x:e.clientX,flip:null,target:null,dir:0}};
+  const onPointerDown=e=>{try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}const eng=engineRef.current;if(eng&&!eng.opened){eng.openBook(()=>setOpened(true));return}dragRef.current={x:e.clientX,flip:null,target:null,dir:0}};
   const onPointerMove=e=>{const eng=engineRef.current;if(eng){eng.mouse.x=(e.clientX/innerWidth-0.5)*2;
       eng.mouse.y=(e.clientY/innerHeight-0.5)*2}
     const d=dragRef.current;if(!d||!eng)return;const dx=e.clientX-d.x;
@@ -256,24 +335,20 @@ function App(){
       onClick={()=>jump(t.page)}>{t.label}</button>)}</nav>
     <main className="stage">
       <div className="book3d" ref={mountRef} onPointerDown={onPointerDown} onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp} onPointerLeave={onPointerUp} role="img"
-        aria-label="Billal's Cafe menu book — drag or use arrows to turn pages">
+        onPointerUp={onPointerUp} onPointerCancel={onPointerUp} role="img"
+        aria-label="Billal's Cafe menu book — touch and drag to turn pages">
         {!ready&&!failed&&<div className="loading">Opening the book…</div>}
+        {ready&&!opened&&<div className="tapopen">Tap the book to open</div>}
       </div>
       {failed&&<div className="fallback">{BOOK.sections.map(s=><section key={s.tab}><h2>{s.tab}</h2>
         {s.dishes.map(d=><p key={d[0]}><b>{d[0]}</b>{d[2]?' — '+d[2]:''}<br/><span>{d[1]}</span></p>)}</section>)}</div>}
-      <div className="controls">
-        <button className="nav" aria-label="Previous page" disabled={cur<=0} onClick={()=>go(-1)}>‹</button>
-        <div className="count">{mobile?`Page ${cur+1} / ${PAGES.length}`:`Spread ${cur/2+1} / ${PAGES.length/2}`}</div>
-        <button className="nav" aria-label="Next page" disabled={cur>=maxCur} onClick={()=>go(1)}>›</button>
-      </div>
       <div className="orderbar">
         <a className="btn red" href="https://wa.me/13233776150" target="_blank" rel="noopener">WhatsApp</a>
         <a className="btn" href="https://toast.app/r/billal-s-cafe-131-north-clinton-street-space-14" target="_blank" rel="noopener">Toast</a>
         <a className="btn" href="https://www.doordash.com/store/billals-cafe-53106047/" target="_blank" rel="noopener">DoorDash</a>
         <a className="btn" href="https://www.google.com/maps/search/?api=1&query=Billal%27s+Cafe+131+N+Clinton+St+Chicago+IL+60661" target="_blank" rel="noopener">Directions</a>
       </div>
-      <p className="hint">Drag the page, tap a section, or use arrows — every page flips in 3D</p>
+      <p className="hint">{opened?"Touch and drag the page to flip":"Tap the book to open it"}</p>
     </main>
   </div>);
 }
