@@ -15,11 +15,19 @@ const IMG={
   coffee:'https://images.unsplash.com/photo-1541167760496-1628856ab772?w=1000&q=80&auto=format&fit=crop',
   pastry:'https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=1000&q=80&auto=format&fit=crop',
   orange:'https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=1000&q=80&auto=format&fit=crop'};
-const ROWS=[
-  ['01','Crêpes','Nutella · Apricot · Apple Caramel · Strawberry-Banana Crème Brûlée',IMG.crepe],
-  ['02','Liège Waffles','Plain Liège Waffle $8.00 · Fresh pastries at the counter',IMG.waffle],
-  ['03','Baguettes','Croque Monsieur $8.50 · Le Dagobert · Spicy Tuna',IMG.baguette],
-  ['04','Coffee & Drinks','Latte Brûlé · Espresso · Moroccan Mint Tea · Fresh Orange Juice',IMG.coffee]];
+const DIFFERENCE=[
+  ['01','Belgian Inspiration','A Belgian cafe concept in the heart of Chicago — warm, casual, made to order.',IMG.hero],
+  ['02','Authentic Liège Waffles','Plain Liège Waffle $8.00, warm from the iron, plus fresh pastries at the counter.',IMG.waffle],
+  ['03','Sweet & Savoury Crêpes','Nutella, apricot, apple caramel and strawberry-banana crème brûlée, folded warm.',IMG.crepe],
+  ['04','European Baguettes','Croque Monsieur $8.50, Le Dagobert and spicy tuna on baguette.',IMG.baguette],
+  ['05','Coffee & Beverages','Latte brûlé, espresso, Moroccan mint tea and fresh orange juice.',IMG.coffee]];
+const FAVOURITES=[
+  ['Plain Liège Waffle','$8.00','The Belgian classic, plain and warm from the iron.',IMG.waffle],
+  ['Croque Monsieur','$8.50','The French cafe classic, toasted and golden.',IMG.baguette],
+  ['Strawberry-Banana Crème Brûlée Crêpe','','Strawberry, banana and crème brûlée in one crêpe.',IMG.crepe],
+  ['Latte Brûlé','','Our signature coffee, with a caramelised brûlée top.',IMG.coffee]];
+const MAPS='https://www.google.com/maps/search/?api=1&query=Billal%27s+Cafe+131+N+Clinton+St+Chicago+IL+60661';
+const IG='https://www.instagram.com/billals2026/';
 const GALLERY=[[IMG.crepe,'Crêpes, folded warm'],[IMG.waffle,'Liège waffles'],[IMG.baguette,'Baguette sandwiches'],
   [IMG.coffee,'Latte brûlé & espresso'],[IMG.pastry,'Fresh pastries'],[IMG.orange,'Fresh orange juice']];
 const WA='https://wa.me/13233776150';
@@ -101,7 +109,8 @@ function App(){
         gsap.to(obj,{v:end,duration:1.6,ease:'expo.out',onUpdate:()=>el.textContent=Math.round(obj.v)})})});
     return()=>{gsap.ticker.remove(tick);lenis.destroy();ScrollTrigger.getAll().forEach(t=>t.kill())};
   },[]);
-  const nav=[['Menu','menu.html'],['Our Story','#story'],['Visit','#visit'],['Catering','#catering'],['Contact','#contact']];
+  const nav=[['Menu','menu.html'],['Welcome','#welcome'],['Signature','#signature'],['Our Story','#story'],
+    ['Gallery','#gallery'],['Find Us','#visit'],['Catering','#catering'],['Contact','#contact']];
   return(<div>
     <header className="top">
       <a className="brand" href="#">BILLAL'S <b>CAFE</b></a>
@@ -113,6 +122,7 @@ function App(){
       {nav.map(n=><a key={n[0]} href={n[1]} onClick={()=>setMenu(false)}>{n[0]}</a>)}
       <p>Space #14 · Chicago French Market<br/>elhayanibillal1510@gmail.com</p></div>}
 
+    {/* 01 Hero */}
     <div className="flywrap" ref={wrapRef}>
       <div className="plate3d" ref={plateRef}/>
       <section className="hero">
@@ -120,66 +130,79 @@ function App(){
         <div className="hero-shade"/>
         <div className="hero-in">
           <p className="kick hero-fade">Belgian Cafe · Chicago French Market · Space #14</p>
-          <h1>{['Fresh','From','Belgium,','Made','In','Chicago'].map((w,i)=>
-            <span className="hero-line" key={i}><span className={i===2?'red':''}>{w}</span></span>)}</h1>
-          <p className="lead hero-fade">Crêpes, Liège waffles, baguette sandwiches, pastries and espresso — made to order inside the French Market.</p>
+          <h1>{['A','Little','Taste','of','Belgium','in','Chicago.'].map((w,i)=>
+            <span className="hero-line" key={i}><span className={i===4?'red':''}>{w}</span></span>)}</h1>
+          <p className="lead hero-fade">Crêpes, Liège waffles, baguette sandwiches, pastries and espresso — a Belgian-inspired cafe inside Chicago French Market.</p>
           <div className="btns hero-fade">
-            <a className="btn red" href="menu.html">Flip the menu book</a>
-            <a className="btn ghost" href={WA} target="_blank" rel="noopener">WhatsApp order</a>
+            <a className="btn red" href="menu.html">Explore Menu</a>
+            <a className="btn ghost" href="#visit">Find Us</a>
           </div>
         </div>
       </section>
-      <section className="manifesto" id="story">
-        <p className="kick" data-reveal>Who we are</p>
-        <h2 data-reveal>Billal's brings <em>Belgian craft</em> to Chicago — <em>crêpes folded warm</em>, waffles from the iron, and <em>espresso</em> poured all day.</h2>
-        <a className="btn dark" href="menu.html" data-reveal>Discover the menu</a>
+      {/* 02 Welcome */}
+      <section className="manifesto" id="welcome">
+        <p className="kick" data-reveal>02 · Welcome to Billal's Cafe</p>
+        <div className="welcome-grid">
+          <div>
+            <h2 data-reveal>Welcome to <em>Billal's Cafe</em> — Belgian craft, <em>crêpes folded warm</em>, waffles from the iron, and <em>espresso</em> poured all day.</h2>
+            <p className="lead" data-reveal style={{marginTop:24}}>A Belgian-inspired cafe concept at Space #14: order at the counter, watch it made to order, and enjoy it in the middle of the French Market — or take it with you, carryout and curbside.</p>
+            <a className="btn red" href="menu.html" data-reveal style={{marginTop:30}}>Explore Menu</a>
+          </div>
+          <img data-clip src={IMG.crepe} alt="Crêpes at Billal's Cafe"/>
+        </div>
       </section>
     </div>
 
-    <section className="showcase">
-      <div className="show-grid">
-        <div>
-          <p className="kick" data-reveal>French Market · Space #14</p>
-          <h2 data-reveal>The market<br/>became our<br/><span className="red">cafe.</span></h2>
-          <p className="lead dark-lead" data-reveal>Soft opened October 2026, officially opened November 2026 — carryout, curbside ordering and catering from Space #14.</p>
-          <a className="btn dark" href="#visit" data-reveal>Plan your visit</a>
-        </div>
-        <img data-clip src={IMG.waffle} alt="Liège waffles"/>
-      </div>
-      <div className="stats">
-        {[['14','Space # · French Market'],['13','Dishes & drinks on the menu'],['6','Days open every week'],['2026','Opened in Chicago']].map(s=>
-          <div className="stat" key={s[1]} data-reveal><b data-count={s[0]}>0</b><span>{s[1]}</span></div>)}
-      </div>
-    </section>
-
-    <section className="rows-sec">
-      <p className="kick" data-reveal>The menu</p>
-      <h2 data-reveal>Four sections.<br/>One book.</h2>
+    {/* 03 The Belgian Difference */}
+    <section className="rows-sec" id="difference">
+      <p className="kick" data-reveal>03 · The Belgian Difference</p>
+      <h2 data-reveal>What makes it<br/><span className="red">Belgian.</span></h2>
       <div className="rows">
-        {ROWS.map((r,i)=><a className="row" key={r[0]} href="menu.html" data-reveal
+        {DIFFERENCE.map((r,i)=><a className="row" key={r[0]} href="menu.html" data-reveal
           onMouseEnter={()=>setHover(i)}>
           <span className="rnum">{r[0]}</span>
           <span className="rname">{r[1]}</span>
           <span className="rdesc">{r[2]}</span>
           <img src={r[3]} alt={r[1]}/><span className="rarrow">→</span></a>)}
       </div>
-      <img className="row-preview" src={ROWS[hover][3]} alt=""/>
+      <img className="row-preview" src={DIFFERENCE[hover][3]} alt=""/>
     </section>
 
-    <section className="journey">
-      <p className="kick" data-reveal>The journey</p>
-      <h2 data-reveal>From Belgium<br/>to Chicago</h2>
+    {/* 04 Signature Favourites */}
+    <section className="showcase" id="signature">
+      <p className="kick" data-reveal>04 · Signature Favourites</p>
+      <h2 data-reveal>Start with<br/>these.</h2>
+      <div className="fav-grid">
+        {FAVOURITES.map(f=><article className="fav" key={f[0]} data-reveal>
+          <img src={f[3]} alt={f[0]}/>
+          <div className="fav-in"><div className="fav-top"><h3>{f[0]}</h3>{f[1]&&<b>{f[1]}</b>}</div>
+          <p>{f[2]}</p></div></article>)}
+      </div>
+      <a className="btn dark" href="menu.html" data-reveal>Explore Full Menu</a>
+    </section>
+
+    {/* 05 Our Story */}
+    <section className="journey" id="story">
+      <p className="kick" data-reveal>05 · Our Story</p>
+      <h2 data-reveal>Meet Billal.<br/><span className="red">From Belgium to Chicago.</span></h2>
+      <p className="lead" data-reveal style={{marginTop:26}}>Billal is a Belgian entrepreneur who brought his cafe to Chicago French Market in 2026 — soft opening in October, official opening in November. The idea is simple: real Belgian crêpes, Liège waffles and European baguettes, made fresh to order, every day. A little taste of Belgium, in Chicago.</p>
       <div className="tl">
         {[['OCT 2026','Soft opening','First crêpes and waffles served at Space #14, Chicago French Market.'],
           ['NOV 2026','Official opening','Billal\'s Cafe opens its doors — crêpes, Liège waffles, baguettes, pastries, espresso.'],
           ['TODAY','Made to order','Carryout, curbside ordering and catering, Monday to Saturday.']].map(t=>
           <div className="tl-item" key={t[0]} data-reveal><b>{t[0]}</b><h3>{t[1]}</h3><p>{t[2]}</p></div>)}
       </div>
+      <div className="stats dark-stats">
+        {[['14','Space # · French Market'],['13','Dishes & drinks on the menu'],['6','Days open every week'],['2026','Opened in Chicago']].map(s=>
+          <div className="stat" key={s[1]} data-reveal><b data-count={s[0]}>0</b><span>{s[1]}</span></div>)}
+      </div>
     </section>
 
-    <section className="gallery">
-      <p className="kick" data-reveal>Highlights</p>
-      <h2 data-reveal>From the counter</h2>
+    {/* 06 The Café Experience */}
+    <section className="gallery" id="gallery">
+      <p className="kick" data-reveal>06 · The Café Experience</p>
+      <h2 data-reveal>Inside the<br/>French Market.</h2>
+      <p className="lead dark-lead" data-reveal style={{marginTop:22}}>Coffee in hand, waffle warm from the iron, the market moving around you — casual, friendly, and made to order at Space #14.</p>
       <div className="gal-view" data-clip>
         <div className="gal-track" style={{transform:`translateX(-${gal*100}%)`}}>
           {GALLERY.map(g=><figure key={g[1]}><img src={g[0]} alt={g[1]}/><figcaption>{g[1]}</figcaption></figure>)}
@@ -192,41 +215,75 @@ function App(){
       </div>
     </section>
 
-    <section className="host" id="catering">
-      <p className="kick" data-reveal>Catering & events</p>
-      <h2 data-reveal>Your event.<br/><span className="red">Our waffles.</span></h2>
-      <div className="cards">
-        {[['01','Carryout','Order ahead on WhatsApp, Toast or DoorDash and collect at Space #14.'],
-          ['02','Curbside','Curbside ordering for a fast pickup on Clinton Street.'],
-          ['+','Catering','Crêpes, waffles and pastries for your event — talk to Billal.']].map(c=>
-          <div className="card" key={c[1]} data-reveal><b>{c[0]}</b><h3>{c[1]}</h3><p>{c[2]}</p></div>)}
+    {/* 07 Find Us */}
+    <section className="findus" id="visit">
+      <p className="kick" data-reveal>07 · Find Us at Chicago French Market</p>
+      <h2 data-reveal>Space #14.<br/><span className="red">See you there.</span></h2>
+      <div className="find-grid">
+        <div data-reveal>
+          <p className="lead">Billal's Cafe, Space #14<br/>131 N Clinton St, Chicago, IL 60661<br/>Inside Chicago French Market</p>
+          <p className="lead" style={{marginTop:22}}>Mon–Fri · 7:30 AM–7 PM<br/>Saturday · 9 AM–4 PM<br/>Sunday · Closed</p>
+          <p className="lead" style={{marginTop:22}}><a href={WA} target="_blank" rel="noopener">+1 (323) 377-6150</a></p>
+          <div className="btns">
+            <a className="btn red" href={MAPS} target="_blank" rel="noopener">Get Directions</a>
+            <a className="btn ghost" href={WA} target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
+        <iframe className="map" data-clip title="Billal's Cafe on Google Maps" loading="lazy"
+          src="https://www.google.com/maps?q=Billal%27s+Cafe+131+N+Clinton+St+Chicago+IL+60661&output=embed"/>
       </div>
-      <ol className="proc">{['Message on WhatsApp','Pick your menu','We prepare fresh','Collect or curbside','Enjoy'].map((p,i)=>
-        <li key={p} data-reveal><span>0{i+1}</span>{p}</li>)}</ol>
-      <a className="btn red" href={WA} target="_blank" rel="noopener" data-reveal>Start a catering chat</a>
     </section>
 
-    <section className="finale" id="visit">
+    {/* 08 Catering & Special Enquiries */}
+    <section className="host" id="catering">
+      <p className="kick" data-reveal>08 · Catering &amp; Special Enquiries</p>
+      <h2 data-reveal>Your event.<br/><span className="red">Our waffles.</span></h2>
+      <div className="cat-grid">
+        <img data-clip src={IMG.pastry} alt="Catering at Billal's Cafe"/>
+        <div>
+          <p className="lead" data-reveal>Crêpes, Liège waffles, baguettes and pastries for office mornings, birthdays and special enquiries — tell us the occasion and we prepare it fresh.</p>
+          <div className="cards cat-cards">
+            {[['01','Carryout','Order ahead on WhatsApp, Toast or DoorDash and collect at Space #14.'],
+              ['02','Curbside','Curbside ordering for a fast pickup on Clinton Street.'],
+              ['+','Catering','For events and special enquiries — talk to Billal directly.']].map(c=>
+              <div className="card" key={c[1]} data-reveal><b>{c[0]}</b><h3>{c[1]}</h3><p>{c[2]}</p></div>)}
+          </div>
+          <ol className="proc">{['Message on WhatsApp','Pick your menu','We prepare fresh','Collect or curbside','Enjoy'].map((p,i)=>
+            <li key={p} data-reveal><span>0{i+1}</span>{p}</li>)}</ol>
+          <div className="btns" data-reveal>
+            <a className="btn red" href={WA} target="_blank" rel="noopener">Contact for Catering</a>
+            <a className="btn ghost" href="mailto:elhayanibillal1510@gmail.com">elhayanibillal1510@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 09 Final Call to Action */}
+    <section className="finale">
       <div className="marquee"><div>{Array(8).fill('FRESH WAFFLES · ').join('')}</div></div>
-      <h2 data-reveal>Fresh from Belgium<br/><span className="red">Made in Chicago</span></h2>
+      <p className="kick" data-reveal>09 · Visit Us</p>
+      <h2 data-reveal>A little taste of Belgium<br/><span className="red">is waiting in Chicago.</span></h2>
       <p className="lead" data-reveal>Space #14, 131 N Clinton St, Chicago, IL 60661<br/>
         Mon–Fri 7:30 AM–7 PM · Sat 9 AM–4 PM · Sun closed</p>
       <div className="btns center" data-reveal>
-        <a className="btn red" href="menu.html">Menu book</a>
-        <a className="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Billal%27s+Cafe+131+N+Clinton+St+Chicago+IL+60661" target="_blank" rel="noopener">Directions</a>
+        <a className="btn red" href="menu.html">Explore Menu</a>
+        <a className="btn ghost" href={MAPS} target="_blank" rel="noopener">Get Directions</a>
         <a className="btn ghost" href="https://toast.app/r/billal-s-cafe-131-north-clinton-street-space-14" target="_blank" rel="noopener">Toast</a>
         <a className="btn ghost" href="https://www.doordash.com/store/billals-cafe-53106047/" target="_blank" rel="noopener">DoorDash</a>
       </div>
     </section>
 
+    {/* 10 Footer */}
     <footer className="ft" id="contact">
       <div className="ft-grid">
         <div><div className="brand big">BILLAL'S <b>CAFE</b></div>
           <p>Belgian cafe inside Chicago French Market. Crêpes, Liège waffles, baguette sandwiches, pastries &amp; espresso.</p></div>
-        <div><h4>Explore</h4>{nav.map(n=><a key={n[0]} href={n[1]}>{n[0]}</a>)}</div>
+        <div><h4>Quick Links</h4>
+          <a href="menu.html">Menu</a><a href="#gallery">Gallery</a><a href="#story">About</a><a href="#contact">Contact</a></div>
         <div><h4>Contact</h4>
           <a href={WA} target="_blank" rel="noopener">+1 (323) 377-6150</a>
           <a href="mailto:elhayanibillal1510@gmail.com">elhayanibillal1510@gmail.com</a>
+          <a href={IG} target="_blank" rel="noopener">Instagram @billals2026</a>
           <p>Space #14, 131 N Clinton St<br/>Chicago, IL 60661</p></div>
         <div><h4>Hours</h4><p>Mon–Fri · 7:30 AM–7 PM<br/>Saturday · 9 AM–4 PM<br/>Sunday · Closed</p></div>
       </div>

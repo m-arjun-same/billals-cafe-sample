@@ -6,7 +6,7 @@
 <title>Billal's Cafe — Belgian Cafe, Chicago French Market</title>
 <meta name="description" content="Billal's Cafe — Belgian crêpes, Liège waffles, baguette sandwiches, pastries and espresso inside Chicago French Market, Space #14.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Billal's Cafe — Fresh From Belgium, Made In Chicago">
+<meta property="og:title" content="Billal's Cafe — A Little Taste of Belgium in Chicago">
 <meta property="og:description" content="Belgian crêpes, Liège waffles, baguettes and espresso. Chicago French Market, Space #14.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=1200&q=80&auto=format&fit=crop">
 <meta name="twitter:card" content="summary_large_image">
@@ -101,6 +101,26 @@ section{padding:clamp(90px,14vh,170px) var(--gutter)}
 .ft a,.ft p{display:block;color:var(--muted);line-height:1.75}
 .ft a:hover{color:#fff}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;border-top:1px solid #2c2a2b;margin-top:56px;padding-top:24px;color:#8d8a8b;font-size:13px}
+
+.welcome-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,5vw,80px);align-items:center}
+.welcome-grid img{width:100%;height:min(62vh,600px);object-fit:cover;border-radius:12px}
+.fav-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:52px 0 8px}
+.fav{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 18px 44px rgba(30,20,10,.14);transition:.35s}
+.fav:hover{transform:translateY(-7px)}
+.fav img{width:100%;height:220px;object-fit:cover}
+.fav-in{padding:22px}.fav-top{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.fav h3{font-size:21px;line-height:1.15}.fav b{font-family:Anton,sans-serif;font-style:italic;color:var(--red);font-size:22px;white-space:nowrap}
+.fav p{color:#5c5656;line-height:1.55;margin-top:10px}
+.dark-stats{border-top-color:#3a3738}.dark-stats .stat span{color:var(--muted)}
+.findus{background:var(--char3)}
+.find-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:center;margin-top:50px}
+.map{width:100%;height:min(58vh,540px);border:0;border-radius:14px;filter:grayscale(.25) contrast(1.05)}
+.cat-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(30px,5vw,70px);align-items:start;margin-top:50px}
+.cat-grid>img{width:100%;height:min(66vh,640px);object-fit:cover;border-radius:14px}
+.cat-cards{margin:34px 0 30px}
+@media(max-width:1100px){.fav-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.welcome-grid,.find-grid,.cat-grid{grid-template-columns:1fr}.fav-grid{grid-template-columns:1fr}
+.welcome-grid img,.cat-grid>img{height:44vh}.map{height:380px}}
 @media(max-width:900px){.row-preview{display:none}}
 @media(max-width:760px){
   .show-grid,.tl,.cards,.ft-grid{grid-template-columns:1fr}
