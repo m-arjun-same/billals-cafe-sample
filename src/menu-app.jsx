@@ -73,18 +73,18 @@ function paintPage(i,side,images){
     ctx.font='700 30px Roboto';ctx.fillStyle=C.red2;ctx.fillText('ORDER: WHATSAPP · TOAST · DOORDASH',64,y+40);
     ctx.font='32px Roboto';ctx.fillStyle=C.muted;wrap(ctx,'elhayanibillal1510@gmail.com · +1 (323) 377-6150 · Carryout, curbside ordering & catering.',64,y+110,880,48);
     pnum(ctx,i,side);return cv}
-  const s=p.s;imgCover(ctx,images[s.tab],56,48,PW-112,420);
-  ctx.font='700 27px Roboto';ctx.fillStyle=C.red;ctx.fillText(s.kick,64,545);
-  s.title.forEach((t,j)=>display(ctx,t,60,650+j*102,96,C.ink));
-  let y=650+s.title.length*102+36;
-  s.dishes.forEach(d=>{ctx.font='700 41px Roboto';ctx.fillStyle=C.ink;
+  const s=p.s;imgCover(ctx,images[s.tab],56,40,PW-112,315);
+  ctx.font='700 27px Roboto';ctx.fillStyle=C.red;ctx.fillText(s.kick,64,425);
+  s.title.forEach((t,j)=>display(ctx,t,60,525+j*98,96,C.ink));
+  let y=525+s.title.length*98+42;
+  s.dishes.forEach(d=>{ctx.font='700 47px Roboto';ctx.fillStyle=C.ink;
     const nameW=Math.min(ctx.measureText(d[0]).width,760);
     if(ctx.measureText(d[0]).width>760){y=wrap(ctx,d[0],64,y,760,50)-6}else{ctx.fillText(d[0],64,y)}
     if(d[2]){ctx.font='44px Anton';ctx.fillStyle=C.red2;ctx.textAlign='right';ctx.fillText(d[2],PW-64,y);ctx.textAlign='left'}
     ctx.strokeStyle='#c3b28d';ctx.setLineDash([2,9]);ctx.lineWidth=3;ctx.beginPath();
     ctx.moveTo(74+nameW,y-12);ctx.lineTo(PW-(d[2]?190:80),y-12);ctx.stroke();ctx.setLineDash([]);
-    ctx.font='33px Roboto';ctx.fillStyle=C.muted;y=wrap(ctx,d[1],64,y+50,880,44)+34;
-    ctx.strokeStyle=C.line;ctx.setLineDash([6,8]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(64,y-16);ctx.lineTo(PW-64,y-16);ctx.stroke();ctx.setLineDash([]);y+=30});
+    ctx.font='37px Roboto';ctx.fillStyle=C.muted;y=wrap(ctx,d[1],64,y+54,880,46)+20;
+    ctx.strokeStyle=C.line;ctx.setLineDash([6,8]);ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(64,y-16);ctx.lineTo(PW-64,y-16);ctx.stroke();ctx.setLineDash([]);y+=22});
   if(s.dishes.length<3){ctx.save();ctx.translate(64,y+10);ctx.rotate(-0.026);ctx.strokeStyle=C.red;ctx.lineWidth=4;
     ctx.strokeRect(0,0,760,150);display(ctx,'MADE TO ORDER',34,72,52,C.red2);
     ctx.font='30px Roboto';ctx.fillStyle=C.muted;ctx.fillText('Warm from the iron at Space #14.',34,120);ctx.restore();y+=210}
@@ -95,8 +95,8 @@ function loadImg(src){return new Promise(res=>{const im=new Image();im.crossOrig
 /* ================= Three.js actual book ================= */
 const PAGE_W=2.2,PAGE_H=3.05;
 class BookEngine{
-  constructor(mount,textures,mobile){
-    this.mobile=mobile;this.cur=0;this.busy=false;this.textures=textures;
+  constructor(mount,textures,mobile,plateTextures){
+    this.mobile=false;this.cur=0;this.busy=false;this.textures=textures;this.plateTextures=plateTextures||[];
     this.renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
     this.renderer.setPixelRatio(Math.min(devicePixelRatio,2));
     this.renderer.shadowMap.enabled=true;this.renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -137,10 +137,30 @@ class BookEngine{
     this.sheetFront.castShadow=true;
     this.sheet=new THREE.Group();this.sheet.add(this.sheetFront,this.sheetBack);
     this.sheet.visible=false;this.book.add(this.sheet);
+
+    /* 3D corner plates — change on every flip, like KLOVE */
+    this.plates=[];
+    const plateProfile=[[0,0],[0.34,0],[0.44,0.035],[0.56,0.1],[0.62,0.16],[0.58,0.17],[0.44,0.09],[0.32,0.055],[0,0.05]]
+      .map(p=>new THREE.Vector2(p[0],p[1]));
+    [[-2.38,1.46],[2.38,-1.46],[-2.38,-1.46],[2.38,1.46]].forEach((pos,j)=>{
+      const g=new THREE.Group();
+      const plate=new THREE.Mesh(new THREE.LatheGeometry(plateProfile,48),
+        new THREE.MeshStandardMaterial({color:0xf5efe2,roughness:0.32,metalness:0.04,side:THREE.DoubleSide}));
+      plate.castShadow=true;g.add(plate);
+      const food=new THREE.Mesh(new THREE.CircleGeometry(0.46,48),
+        new THREE.MeshStandardMaterial({roughness:0.85}));
+      food.rotation.x=-Math.PI/2;food.position.y=0.075;g.add(food);
+      const rim=new THREE.Mesh(new THREE.TorusGeometry(0.6,0.022,12,64),
+        new THREE.MeshStandardMaterial({color:0xce171e,roughness:0.4}));
+      rim.rotation.x=Math.PI/2;rim.position.y=0.16;g.add(rim);
+      g.position.set(pos[0],pos[1],0.55);g.scale.setScalar(0.82);g.rotation.x=0.62;g.rotation.z=j%2?0.2:-0.2;
+      g.userData={food,baseY:pos[1],phase:j*1.7};
+      this.scene.add(g);this.plates.push(g)});
+    this.setPlates(0,true);
     this.mouse={x:0,y:0};this.clock=new THREE.Clock();
     this.resize=mount=>{const w=mount.clientWidth,h=mount.clientHeight;
       this.renderer.setSize(w,h);this.camera.aspect=w/h;
-      const needW=this.mobile?2.75:5.05,needH=3.85;
+      const needW=5.85,needH=4.05;
       const fitH=(needH/2)/Math.tan(THREE.MathUtils.degToRad(this.camera.fov/2));
       const fitW=(needW/2)/(Math.tan(THREE.MathUtils.degToRad(this.camera.fov/2))*this.camera.aspect);
       this.camera.position.set(0,0.25,Math.max(fitH,fitW)+0.4);this.camera.lookAt(0,0,0);
@@ -150,11 +170,20 @@ class BookEngine{
       this.book.position.y=Math.sin(t*0.9)*0.035;
       this.book.rotation.y+=(this.mouse.x*0.14-this.book.rotation.y)*0.05;
       this.book.rotation.x+=(-0.07+this.mouse.y*0.05-this.book.rotation.x)*0.05;
+      this.plates.forEach((p,j)=>{p.position.y=p.userData.baseY+Math.sin(t*1.25+p.userData.phase)*0.07;
+        p.rotation.z=(j%2?0.2:-0.2)+Math.sin(t*0.8+p.userData.phase)*0.08});
       this.renderer.render(this.scene,this.camera)};
     loop();
   }
   tex(i,side){return this.textures[i][side]}
-  setSpread(cur){this.cur=cur;this.sheet.visible=false;this.leftParts.forEach(p=>p.visible=!this.mobile);
+  setPlates(spread,instant){const pair=this.plateTextures[spread];if(!pair)return;
+    this.plates.forEach((p,j)=>{const tex=pair[j%pair.length];if(!tex)return;
+      if(instant){p.userData.food.material.map=tex;p.userData.food.material.needsUpdate=true;return}
+      gsap.to(p.rotation,{y:'+='+(Math.PI*2),duration:1.05,ease:'power2.inOut',delay:j*0.07});
+      gsap.to(p.scale,{x:0.58,y:0.58,z:0.58,duration:0.42,ease:'power2.in',delay:j*0.07,onComplete:()=>{
+        p.userData.food.material.map=tex;p.userData.food.material.needsUpdate=true;
+        gsap.to(p.scale,{x:0.82,y:0.82,z:0.82,duration:0.55,ease:'back.out(1.8)'})}})});}
+  setSpread(cur){this.cur=cur;this.sheet.visible=false;this.leftParts.forEach(p=>p.visible=true);this.setPlates(Math.floor(cur/2));
     if(this.mobile){this.book.position.x=-PAGE_W/2;this.leftPage.visible=false;
       this.rightPage.material.map=this.tex(cur,'right')}
     else{this.book.position.x=0;this.leftPage.visible=true;
@@ -205,22 +234,29 @@ class BookEngine{
 function App(){
   const mountRef=useRef(null),engineRef=useRef(null),dragRef=useRef(null);
   const [cur,setCur]=useState(0),[ready,setReady]=useState(false),[failed,setFailed]=useState(false);
-  const [mobile,setMobile]=useState(()=>matchMedia('(max-width:760px)').matches);
+  const [mobile]=useState(false); /* full book left+right on every screen, like KLOVE */
   const step=mobile?1:2,maxCur=mobile?PAGES.length-1:PAGES.length-2;
-  useEffect(()=>{const mq=matchMedia('(max-width:760px)');
-    const fn=()=>setMobile(mq.matches);mq.addEventListener('change',fn);return()=>mq.removeEventListener('change',fn)},[]);
   useEffect(()=>{let dead=false;const failTimer=setTimeout(()=>{if(!ready)setFailed(true)},9000);
     (async()=>{try{
       await Promise.race([Promise.all([document.fonts.load('100px Anton'),document.fonts.load('700 40px Roboto')]),
         new Promise(r=>setTimeout(r,2500))]);
-      const images={cover:await loadImg(BOOK.cover.img)};
+      const images={cover:await loadImg(BOOK.cover.img),
+        pastry:await loadImg('https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=700&q=80&auto=format&fit=crop'),
+        orange:await loadImg('https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=700&q=80&auto=format&fit=crop')};
       for(const s of BOOK.sections)images[s.tab]=await loadImg(s.img);
       if(dead)return;
       const textures=PAGES.map((_,i)=>({left:null,right:null}));
       PAGES.forEach((_,i)=>{['left','right'].forEach(side=>{
         const t=new THREE.CanvasTexture(paintPage(i,side,images));
         t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;textures[i][side]=t})});
-      const engine=new BookEngine(mountRef.current,textures,mobile);
+      const plateTex=img=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');
+        x.beginPath();x.arc(256,256,256,0,7);x.clip();imgCover(x,img,0,0,512,512);
+        const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t};
+      const plateTextures=[[plateTex(images.cover),plateTex(images.Drinks)],
+        [plateTex(images['Crêpes']),plateTex(images.Waffles)],
+        [plateTex(images.Baguettes),plateTex(images.Drinks)],
+        [plateTex(images.pastry),plateTex(images.orange)]];
+      const engine=new BookEngine(mountRef.current,textures,mobile,plateTextures);
       engineRef.current=engine;engine.resize(mountRef.current);setReady(true);clearTimeout(failTimer);
       const ro=new ResizeObserver(()=>engine.resize(mountRef.current));ro.observe(mountRef.current);
       engineRef.current._ro=ro;
