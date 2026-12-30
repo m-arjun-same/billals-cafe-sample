@@ -32,7 +32,7 @@ const EXPERIENCE=[
   ['Crêpes & Waffles','Sweet and savoury crêpes and authentic Liège waffles, warm from the iron.',IMG.crepe,['Made to order','Sweet & savoury']],
   ['Baguettes & Coffee','European baguette sandwiches with latte brûlé, espresso and Moroccan mint tea.',IMG.coffee,['Carryout','Curbside ordering']],
   ['Catering','Catering and special enquiries — message us on WhatsApp or email.',IMG.pastry,['WhatsApp','Email']]];
-const MENU='menu.html?v=12';
+const MENU='menu.html?v=13';
 const MAPS='https://www.google.com/maps/search/?api=1&query=Billal%27s+Cafe+131+N+Clinton+St+Chicago+IL+60661';
 const WA='https://wa.me/13233776150';
 const IG='https://www.instagram.com/billals2026/';

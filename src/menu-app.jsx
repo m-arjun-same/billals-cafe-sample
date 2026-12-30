@@ -326,7 +326,7 @@ function App(){
   const onPointerUp=()=>{const d=dragRef.current;dragRef.current=null;
     if(d&&d.flip)d.flip.finish((d.p||0)>0.32,commit=>{if(commit)setCur(d.target)})};
   return(<div>
-    <header className="top"><div className="brand">BILLAL'S <b>CAFE</b></div>
+    <header className="top"><a className="brand" href="./" aria-label="Billal's Cafe — back to home page">BILLAL'S <b>CAFE</b></a>
       <a className="pill" href="https://wa.me/13233776150" target="_blank" rel="noopener">WhatsApp order</a></header>
     <div className="head"><h1>The <span>Menu</span></h1>
       <p className="sub">Belgian crêpes, Liège waffles, baguettes, pastries &amp; espresso — inside Chicago French Market, Space #14. Drag the page to flip the book.</p></div>
@@ -343,6 +343,7 @@ function App(){
       {failed&&<div className="fallback">{BOOK.sections.map(s=><section key={s.tab}><h2>{s.tab}</h2>
         {s.dishes.map(d=><p key={d[0]}><b>{d[0]}</b>{d[2]?' — '+d[2]:''}<br/><span>{d[1]}</span></p>)}</section>)}</div>}
       <div className="orderbar">
+        <a className="btn" href="./">← Home</a>
         <a className="btn red" href="https://wa.me/13233776150" target="_blank" rel="noopener">WhatsApp</a>
         <a className="btn" href="https://toast.app/r/billal-s-cafe-131-north-clinton-street-space-14" target="_blank" rel="noopener">Toast</a>
         <a className="btn" href="https://www.doordash.com/store/billals-cafe-53106047/" target="_blank" rel="noopener">DoorDash</a>
